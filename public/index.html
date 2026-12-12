@@ -192,9 +192,9 @@ details dd{margin:0}
 
 /* first-grade picture books */
 .apager{touch-action:pan-y}
-.album[data-g="2"] .atext{font-size:1.32rem;line-height:1.5;min-height:6em}
+.album[data-g="2"] .atext{font-size:calc(1.32rem * var(--read-scale,1));line-height:1.5;min-height:6em}
 .aimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:2px solid #4a3320;background:#e6d3a8}
-.atext{font-family:"Andika",var(--body);font-size:1.7rem;line-height:1.45;margin:16px 0 4px;white-space:pre-line;min-height:4.4em;text-align:center}
+.atext{font-family:"Andika",var(--body);font-size:calc(1.7rem * var(--read-scale,1));line-height:1.45;margin:16px 0 4px;white-space:pre-line;min-height:4.4em;text-align:center}
 .album .cta,.page.big .cta{font-family:"Andika",var(--body);font-size:1.3rem}
 .page.big .qtext{font-family:"Andika",var(--body);font-size:1.6rem}
 .page.big .opt{font-family:"Andika",var(--body);font-size:1.45rem;padding:14px 16px}
@@ -416,8 +416,8 @@ body[data-variant="d"] .onshelf .cb,.onshelf .cb{width:100%;height:100%;display:
   body.alb main{max-width:min(1080px,96vw)}
   body.alb .album .apager{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
   body.alb .aimg{max-height:calc(100dvh - 230px)}
-  body.alb .atext{margin:0;text-align:left;font-size:2rem;min-height:0}
-  body.alb .album[data-g="2"] .atext{font-size:1.7rem}
+  body.alb .atext{margin:0;text-align:left;font-size:calc(2rem * var(--read-scale,1));min-height:0}
+  body.alb .album[data-g="2"] .atext{font-size:calc(1.7rem * var(--read-scale,1))}
 }
 /* page-turn animation */
 .anav{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0 0}
@@ -529,6 +529,14 @@ body.gm .tile{background:#fbf0d4;border-color:#8a5a2b;color:#3b2a1a;box-shadow:0
 body.gm .built{border-bottom-color:#8a5a2b;color:#7a2e12;font-family:var(--display,serif)}
 body.gm .tfans{background:#fbf0d4;border-color:#c9993f;color:#3b2a1a}
 body.gm .score{color:#7a2e12;font-family:var(--display,serif)}
+/* reader tools, treasure and next-book recommendation */
+.sizebtns{float:right;display:flex;gap:6px;margin-left:8px}
+.sizebtns button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-weight:700;padding:0}
+.sizebtns button[disabled]{opacity:.3;cursor:default}
+.gems{font-family:var(--display);font-size:1.35rem;margin:10px 0 2px}
+.nextbook{margin-top:18px;padding:14px;border:2px dashed #c9993f;border-radius:var(--radius);background:rgba(255,214,90,.14)}
+.nextbook p{margin:0 0 4px}
+.nextbook .cta{margin-top:10px}
 </style>
 </head>
 <body data-style="a">
@@ -733,9 +741,9 @@ const LOCKED = {subject:"Medi", title:"Pròximament", course:"6è", motif:"lock"
 
 /* ---------- interface text, in each book's language ---------- */
 const UI = {
-  ca:{chapter:"Capítol", back:"Enrere", min:"min de lectura", audio:"Àudio: aviat", size:"Lletra", hint:"Llisca per passar pàgina. Toca les paraules subratllades i veuràs què volen dir.", page:"Pàgina", prevp:"Pàgina anterior", nextp:"Pàgina següent", go:"Ja l'he llegit: anem a les preguntes", q:"Pregunta", of:"de", right:"Correcte!", wrong:"No és correcta.", again:"Aquesta pregunta tornarà a sortir al final, amb les respostes en un altre ordre.", left:"Et queden # preguntes per omplir totes les ratlles.", failT:"Encara no has superat la lectura", failP:"No has omplert totes les ratlles. Torna a llegir el capítol amb calma i després fes les preguntes de nou.", reread:"Tornar a llegir el capítol", next:"Següent", doneT:"Capítol superat!", doneNext:"Has desbloquejat el capítol", doneEnd:"Has acabat el llibre i has obert el tresor!", treasureOpen:"Tresor obert!", goShort:"Anem a les preguntes", toHome:"Tornar a la biblioteca", first:"encertades a la primera", toBook:"Tornar al llibre", open:"Llegir", locked:"Bloquejat", soon:"En preparació", read:"Llegit", treasure:"Tresor del llibre", treasureP:"Acaba els 8 capítols per obrir-lo.", teacher:"Fitxa del mestre", types:{literal:"Literal", vocab:"Vocabulari", infer:"Inferència"}},
-  es:{chapter:"Capítulo", back:"Atrás", min:"min de lectura", audio:"Audio: pronto", size:"Letra", hint:"Desliza para pasar página. Toca las palabras subrayadas y verás qué significan.", page:"Página", prevp:"Página anterior", nextp:"Página siguiente", go:"Ya lo he leído: vamos a las preguntas", q:"Pregunta", of:"de", right:"¡Correcto!", wrong:"No es correcta.", again:"Esta pregunta volverá a salir al final, con las respuestas en otro orden.", left:"Te quedan # preguntas para llenar todas las rayas.", failT:"Todavía no has superado la lectura", failP:"No has llenado todas las rayas. Vuelve a leer el capítulo con calma y después haz las preguntas otra vez.", reread:"Volver a leer el capítulo", next:"Siguiente", doneT:"¡Capítulo superado!", doneNext:"Has desbloqueado el capítulo", doneEnd:"¡Has terminado el libro y has abierto el tesoro!", treasureOpen:"¡Tesoro abierto!", goShort:"Vamos a las preguntas", toHome:"Volver a la biblioteca", first:"acertadas a la primera", toBook:"Volver al libro", open:"Leer", locked:"Bloqueado", soon:"En preparación", read:"Leído", treasure:"Tesoro del libro", treasureP:"Termina los 8 capítulos para abrirlo.", teacher:"Fitxa del mestre", types:{literal:"Literal", vocab:"Vocabulario", infer:"Inferencia"}},
-  en:{chapter:"Chapter", back:"Back", min:"min read", audio:"Audio: coming soon", size:"Text", hint:"Swipe to turn the page. Tap the underlined words to see what they mean.", page:"Page", prevp:"Previous page", nextp:"Next page", go:"I've read it: go to the questions", q:"Question", of:"of", right:"Correct!", wrong:"That's not correct.", again:"You will see this question again at the end, with the answers in a different order.", left:"You have # questions left to fill all the lines.", failT:"You haven't passed this reading yet", failP:"You didn't fill all the lines. Read the chapter again carefully and then answer the questions again.", reread:"Read the chapter again", next:"Next", doneT:"Chapter complete!", doneNext:"You have unlocked Chapter", doneEnd:"You finished the book and opened the treasure!", treasureOpen:"Treasure opened!", goShort:"Go to the questions", toHome:"Back to the library", first:"correct first time", toBook:"Back to the book", open:"Read", locked:"Locked", soon:"Coming soon", read:"Read", treasure:"Book treasure", treasureP:"Finish all 8 chapters to open it.", teacher:"Fitxa del mestre", types:{literal:"Literal", vocab:"Vocabulary", infer:"Inference"}}
+  ca:{chapter:"Capítol", back:"Enrere", min:"min de lectura", audio:"Àudio: aviat", size:"Lletra", hint:"Llisca per passar pàgina. Toca les paraules subratllades i veuràs què volen dir.", page:"Pàgina", prevp:"Pàgina anterior", nextp:"Pàgina següent", go:"Ja l'he llegit: anem a les preguntes", q:"Pregunta", of:"de", right:"Correcte!", wrong:"No és correcta.", again:"Aquesta pregunta tornarà a sortir d'aquí a unes quantes preguntes, amb les respostes en un altre ordre.", left:"Et queden # preguntes per omplir totes les ratlles.", failT:"Encara no has superat la lectura", failP:"No has omplert totes les ratlles. Torna a llegir el capítol amb calma i després fes les preguntes de nou.", reread:"Tornar a llegir el capítol", next:"Següent", doneT:"Capítol superat!", doneNext:"Has desbloquejat el capítol", doneEnd:"Has acabat el llibre i has obert el tresor!", treasureOpen:"Tresor obert!", goShort:"Anem a les preguntes", toHome:"Tornar a la biblioteca", first:"encertades a la primera", toBook:"Tornar al llibre", open:"Llegir", locked:"Bloquejat", soon:"En preparació", read:"Llegit", treasure:"Tresor del llibre", treasureP:"Acaba el llibre per obrir-lo i guanyar # gemmes.", resume:"Continua", pageOf:"pàgina", gems:"gemmes", treasureGot:"Tresor obert: has guanyat # gemmes!", gemsTotal:"En total tens # gemmes.", nextBook:"El teu següent llibre", nextBookP:"Del mateix curs i idioma, encara per llegir:", readNext:"Llegir aquest llibre", noNext:"Ja has llegit tots els llibres d'aquest curs i idioma. Prova un altre idioma o una altra planta!", smaller:"Lletra més petita", bigger:"Lletra més gran", teacher:"Fitxa del mestre", types:{literal:"Literal", vocab:"Vocabulari", infer:"Inferència"}},
+  es:{chapter:"Capítulo", back:"Atrás", min:"min de lectura", audio:"Audio: pronto", size:"Letra", hint:"Desliza para pasar página. Toca las palabras subrayadas y verás qué significan.", page:"Página", prevp:"Página anterior", nextp:"Página siguiente", go:"Ya lo he leído: vamos a las preguntas", q:"Pregunta", of:"de", right:"¡Correcto!", wrong:"No es correcta.", again:"Esta pregunta volverá a salir dentro de unas cuantas preguntas, con las respuestas en otro orden.", left:"Te quedan # preguntas para llenar todas las rayas.", failT:"Todavía no has superado la lectura", failP:"No has llenado todas las rayas. Vuelve a leer el capítulo con calma y después haz las preguntas otra vez.", reread:"Volver a leer el capítulo", next:"Siguiente", doneT:"¡Capítulo superado!", doneNext:"Has desbloqueado el capítulo", doneEnd:"¡Has terminado el libro y has abierto el tesoro!", treasureOpen:"¡Tesoro abierto!", goShort:"Vamos a las preguntas", toHome:"Volver a la biblioteca", first:"acertadas a la primera", toBook:"Volver al libro", open:"Leer", locked:"Bloqueado", soon:"En preparación", read:"Leído", treasure:"Tesoro del libro", treasureP:"Termina el libro para abrirlo y ganar # gemas.", resume:"Continúa", pageOf:"página", gems:"gemas", treasureGot:"¡Tesoro abierto: has ganado # gemas!", gemsTotal:"En total tienes # gemas.", nextBook:"Tu siguiente libro", nextBookP:"Del mismo curso e idioma, todavía por leer:", readNext:"Leer este libro", noNext:"Ya has leído todos los libros de este curso e idioma. ¡Prueba otro idioma u otra planta!", smaller:"Letra más pequeña", bigger:"Letra más grande", teacher:"Fitxa del mestre", types:{literal:"Literal", vocab:"Vocabulario", infer:"Inferencia"}},
+  en:{chapter:"Chapter", back:"Back", min:"min read", audio:"Audio: coming soon", size:"Text", hint:"Swipe to turn the page. Tap the underlined words to see what they mean.", page:"Page", prevp:"Previous page", nextp:"Next page", go:"I've read it: go to the questions", q:"Question", of:"of", right:"Correct!", wrong:"That's not correct.", again:"You will see this question again in a few questions, with the answers in a different order.", left:"You have # questions left to fill all the lines.", failT:"You haven't passed this reading yet", failP:"You didn't fill all the lines. Read the chapter again carefully and then answer the questions again.", reread:"Read the chapter again", next:"Next", doneT:"Chapter complete!", doneNext:"You have unlocked Chapter", doneEnd:"You finished the book and opened the treasure!", treasureOpen:"Treasure opened!", goShort:"Go to the questions", toHome:"Back to the library", first:"correct first time", toBook:"Back to the book", open:"Read", locked:"Locked", soon:"Coming soon", read:"Read", treasure:"Book treasure", treasureP:"Finish the book to open it and earn # gems.", resume:"Continue", pageOf:"page", gems:"gems", treasureGot:"Treasure opened: you earned # gems!", gemsTotal:"You have # gems in total.", nextBook:"Your next book", nextBookP:"Same year and language, still to read:", readNext:"Read this book", noNext:"You have read every book in this year and language. Try another language or another floor!", smaller:"Smaller text", bigger:"Bigger text", teacher:"Fitxa del mestre", types:{literal:"Literal", vocab:"Vocabulary", infer:"Inference"}}
 };
 
 const MOTIF = {
@@ -814,13 +822,13 @@ const PKEY = "biblioteca-magica-lectors";
 let P = {active:null, list:[]};
 try { const p = JSON.parse(localStorage.getItem(PKEY)); if (p && Array.isArray(p.list)) P = p; } catch(e){}
 const keyFor = id => id === "p1" ? KEY : KEY + ":" + id;
-const freshSaved = () => ({style:"d", done:{}, miss:{literal:0, vocab:0, infer:0}, size:1, hit:{}, gs:{}, log:{}});
+const freshSaved = () => ({style:"d", done:{}, miss:{literal:0, vocab:0, infer:0}, size:1, hit:{}, gs:{}, log:{}, pos:{}, treasure:{}, qmiss:{}});
 let saved = freshSaved();
 function loadSaved(){
   saved = freshSaved();
   if (P.active){ try { const s = JSON.parse(localStorage.getItem(keyFor(P.active))); if (s) Object.assign(saved, s); } catch(e){} }
-  saved.style = "d"; saved.hit = saved.hit || {}; saved.gs = saved.gs || {}; saved.log = saved.log || {};
-  document.documentElement.style.setProperty("--read-size", SIZES[saved.size] || "1.125rem");
+  saved.style = "d"; saved.hit = saved.hit || {}; saved.gs = saved.gs || {}; saved.log = saved.log || {}; saved.pos = saved.pos || {}; saved.treasure = saved.treasure || {}; saved.qmiss = saved.qmiss || {};
+  document.documentElement.style.setProperty("--read-size", SIZES[saved.size] || "1.125rem"); document.documentElement.style.setProperty("--read-scale", [0.85, 1, 1.15, 1.3][saved.size] || 1);
 }
 function saveP(){ try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch(e){} }
 function save(){ if (!P.active) return; try { localStorage.setItem(keyFor(P.active), JSON.stringify(saved)); } catch(e){} pushCloud(); }
@@ -846,6 +854,9 @@ function mergeCloud(c){
   ["miss", "hit"].forEach(k => Object.keys(c[k] || {}).forEach(t => { saved[k][t] = Math.max(saved[k][t] || 0, c[k][t]); }));
   Object.keys(c.log || {}).forEach(k => { const a = (saved.log = saved.log || {})[k], b = c.log[k]; if (!a){ saved.log[k] = b; return; } ["r", "w", "c", "f"].forEach(f => { a[f] = Math.max(a[f] || 0, b[f] || 0); }); ["h", "x"].forEach(f => { a[f] = a[f] || {}; Object.keys(b[f] || {}).forEach(t => { a[f][t] = Math.max(a[f][t] || 0, b[f][t]); }); }); });
   Object.keys(c.gs || {}).forEach(g => { if (!(saved.gs[g] || []).length) saved.gs[g] = c.gs[g]; });
+  saved.pos = saved.pos || {}; Object.keys(c.pos || {}).forEach(id => { const a = saved.pos[id], b = c.pos[id]; if (b && (!a || (b.t || 0) > (a.t || 0))) saved.pos[id] = b; });
+  saved.treasure = saved.treasure || {}; Object.keys(c.treasure || {}).forEach(id => { saved.treasure[id] = Math.max(saved.treasure[id] || 0, c.treasure[id] || 0); });
+  saved.qmiss = saved.qmiss || {}; Object.keys(c.qmiss || {}).forEach(k => { const a = saved.qmiss[k], b = c.qmiss[k]; if (b && (!a || (b.c || 0) > (a.c || 0))) saved.qmiss[k] = b; });
 }
 async function pullCloud(uid){ const d = await fbDb.collection("biblioteca").doc(uid).get(); if (d.exists) mergeCloud(d.data().data); }
 function pushCloud(){
@@ -1205,6 +1216,51 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const book = id => BOOKS.find(b => b.id === id);
 const isDone = (id, n) => (saved.done[id] || []).includes(n);
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* ---------- reading position, treasure gems and spaced questions ----------
+   Everything lives in the same per-reader `saved` object as the rest of the
+   progress, so it is kept in localStorage and synced to the cloud copy too. */
+const TREASURE_GEMS = 10;
+const gemsTotal = () => Object.values(saved.treasure || {}).reduce((a, n) => a + (n || 0), 0);
+const bookFinished = b => (saved.done[b.id] || []).length >= b.totalChapters;
+/* Award the treasure once per finished book. Books finished before gems
+   existed are credited the first time this runs for them, so the announced
+   treasure and the gem count always agree. Returns gems just awarded. */
+function awardTreasure(b){
+  saved.treasure = saved.treasure || {};
+  if (!bookFinished(b) || saved.treasure[b.id]) return 0;
+  saved.treasure[b.id] = TREASURE_GEMS; save(); return TREASURE_GEMS;
+}
+/* Next book to recommend: same grade and language, not finished yet.
+   Unstarted books first, in catalogue order starting after the current
+   book (wrapping round); a half-read book is only suggested if there is
+   no unstarted one left. */
+function nextBookFor(b){
+  const pool = BOOKS.filter(x => x.id !== b.id && gradeOf(x) === gradeOf(b) && x.lang === b.lang && !bookFinished(x));
+  if (!pool.length) return null;
+  const at = BOOKS.indexOf(b);
+  const ordered = pool.slice().sort((x, y) => ((BOOKS.indexOf(x) - at + BOOKS.length) % BOOKS.length) - ((BOOKS.indexOf(y) - at + BOOKS.length) % BOOKS.length));
+  return ordered.find(x => !(saved.done[x.id] || []).length) || ordered[0];
+}
+function rememberPos(){
+  if (view.name !== "read" || !P.active || isDone(view.id, view.n)) return;
+  const pages = Math.max(1, view.pages || 1), pg = Math.max(0, Math.min(pages - 1, view.p || 0));
+  const f = pages > 1 ? pg / (pages - 1) : 0, old = (saved.pos || {})[view.id];
+  if (old && old.n === view.n && old.p === pg && Math.abs((old.f || 0) - f) < .001) return;
+  saved.pos = saved.pos || {}; saved.pos[view.id] = {n:view.n, p:pg, f, t:Date.now()}; save();
+}
+function clearPos(id, n){ if (saved.pos && saved.pos[id] && (n == null || saved.pos[id].n === n)){ delete saved.pos[id]; save(); } }
+/* A failed question comes back after at least three other questions when
+   the queue allows it, instead of straight away; near the end of a round
+   it goes as far back as the remaining queue permits. */
+function requeue(queue, cur){ queue.splice(Math.min(queue.length, 3), 0, cur); }
+const qKey = (b, ch, qi) => b.id + ":" + ch.n + ":" + qi;
+function noteQMiss(b, ch, qi){
+  saved.qmiss = saved.qmiss || {}; const k = qKey(b, ch, qi), e = saved.qmiss[k] || {c:0, t:0};
+  e.c++; e.t = Date.now(); saved.qmiss[k] = e;
+  const keys = Object.keys(saved.qmiss);
+  if (keys.length > 300) keys.sort((a, c) => (saved.qmiss[a].t || 0) - (saved.qmiss[c].t || 0)).slice(0, keys.length - 300).forEach(x => delete saved.qmiss[x]);
+}
+function clearQMiss(b, ch, qi){ if (saved.qmiss) delete saved.qmiss[qKey(b, ch, qi)]; }
 
 function applyStyle(){
   document.body.dataset.style = "c";
@@ -1212,7 +1268,7 @@ function applyStyle(){
   if (view.name === "home" || view.name === "book") render();
   if (view.name === "read") layoutPager();
   document.querySelectorAll("[data-style-btn]").forEach(b => b.setAttribute("aria-pressed", b.dataset.styleBtn === saved.style));
-  document.documentElement.style.setProperty("--read-size", SIZES[saved.size]);
+  document.documentElement.style.setProperty("--read-size", SIZES[saved.size]); document.documentElement.style.setProperty("--read-scale", [0.85, 1, 1.15, 1.3][saved.size] || 1);
 }
 
 /* ---------- views ---------- */
@@ -1247,12 +1303,13 @@ function carnetView(){
   const L = saved.log || {}, w = lastDays(L, 7), mins = w.map(x => Math.round(((x.v.r || 0) + (x.v.w || 0)) / 60)), tot = mins.reduce((a, b) => a + b, 0);
   const rd = Math.round(w.reduce((a, x) => a + (x.v.r || 0), 0) / 60), caps = w.reduce((a, x) => a + (x.v.c || 0), 0);
   const tr = typeRates(L, 14), NM = {literal:"Literal", vocab:"Vocabulari", infer:"Inferència"};
-  const done = BOOKS.filter(b => (saved.done[b.id] || []).length >= b.totalChapters);
+  const done = BOOKS.filter(b => (saved.done[b.id] || []).length >= b.totalChapters); done.forEach(awardTreasure);
   const rate = k => { const [h, x] = tr[k]; return h + x ? Math.round(100 * h / (h + x)) : null; };
   return `
   <div class="page prof carnet">
     <div class="chead"><img class="avi" src="img/av-${c.av}.jpg" alt=""><div><h2>${esc(c.name)}</h2><p class="muted">Carnet de lector</p></div></div>
     <div class="tiles"><div><b>${streakOf(L)}</b><span>dies seguits</span></div><div><b>${tot}</b><span>min. setmana</span></div><div><b>${caps}</b><span>caps. nous</span></div><div><b>${done.length}</b><span>llibres fets</span></div></div>
+    <p class="gems">💎 ${gemsTotal()} gemmes dels tresors</p>
     <h3 class="pq">Minuts cada dia</h3>${bars(mins, w.map(x => DIES[x.d.getDay()]))}
     <p class="muted" style="margin:6px 0 0">${rd} min. llegint · ${tot - rd} min. fent activitats</p>
     <h3 class="pq">Com et van les preguntes (14 dies)</h3>
@@ -1337,8 +1394,12 @@ function bookView(b){
     rows += `<li><button type="button" class="chapter" ${unlocked && ch ? `data-act="read" data-id="${b.id}" data-n="${n}"` : "disabled"}><span class="n">${n}</span><span class="grow"><b>${ch ? esc(ch.title) : t.chapter + " " + n}</b>${ch ? `<br><span class="small muted">${ch.minutes} ${t.min}</span>` : ""}</span>${state}</button></li>`;
   }
   const doneN = (saved.done[b.id] || []).length;
+  awardTreasure(b);
   let next = b.chapters.find(c => !isDone(b.id, c.n) && (c.n === 1 || isDone(b.id, c.n - 1)));
   if (!next) next = b.chapters[0];
+  const pos = (saved.pos || {})[b.id];
+  const resumeCh = pos && !isDone(b.id, pos.n) && b.chapters.find(c => c.n === pos.n && (c.n === 1 || isDone(b.id, c.n - 1)));
+  if (resumeCh) next = resumeCh;
   let stars = "";
   for (let n = 1; n <= b.totalChapters; n++) stars += `<i class="${isDone(b.id, n) ? "on" : ""}">★</i>`;
   return `
@@ -1351,14 +1412,14 @@ function bookView(b){
       <span class="ptag">${esc(b.subject)} · ${b.course}</span>
       <h1>${esc(b.title)}</h1>
       <p class="pstars" aria-label="${doneN} / ${b.totalChapters}">${stars}</p>
-      <button type="button" class="play" data-act="read" data-id="${b.id}" data-n="${next.n}" aria-label="${t.open}"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M8 30 H108" fill="none"/><path d="M88 12 L108 30 L88 48" fill="none"/></svg><span class="plt">${t.open}</span></button>
-      ${b.album ? "" : `<span class="pnext">${t.chapter} ${next.n}</span>`}
+      <button type="button" class="play" data-act="read" data-id="${b.id}" data-n="${next.n}" aria-label="${resumeCh ? t.resume : t.open}"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M8 30 H108" fill="none"/><path d="M88 12 L108 30 L88 48" fill="none"/></svg><span class="plt">${resumeCh ? t.resume : t.open}</span></button>
+      ${b.album ? "" : `<span class="pnext">${t.chapter} ${next.n}${resumeCh && pos.p ? ` · ${t.pageOf} ${pos.p + 1}` : ""}</span>`}
     </div>
   </div>
   </div>
   ${b.album ? "" : `<div class="below"><p class="blurb" lang="${b.lang}">${esc(b.blurb)}</p>
   <ul class="chapters" lang="${b.lang}">${rows}
-    <li><div class="chapter" style="opacity:.75">${MOTIF.lock.replace('class="motif"','class="motif" style="width:28px;height:28px;flex:none"')}<span class="grow"><b>${t.treasure}</b><br><span class="small muted">${doneN >= b.totalChapters ? t.treasureOpen : t.treasureP}</span></span></div></li>
+    <li><div class="chapter" style="opacity:.75">${MOTIF.lock.replace('class="motif"','class="motif" style="width:28px;height:28px;flex:none"')}<span class="grow"><b>${t.treasure}</b><br><span class="small muted">${doneN >= b.totalChapters ? `${t.treasureOpen} 💎 ${(saved.treasure || {})[b.id] || TREASURE_GEMS} ${t.gems}` : t.treasureP.replace("#", TREASURE_GEMS)}</span></span></div></li>
   </ul></div>`}`;
 }
 
@@ -1374,10 +1435,13 @@ function textHtml(ch){
   return paras.map(p => `<p>${p}</p>`).join("");
 }
 
+function sizeBtns(t){
+  return `<span class="sizebtns" role="group" aria-label="${t.size}"><button type="button" data-act="size" data-d="-1" aria-label="${t.smaller}" ${saved.size <= 0 ? "disabled" : ""}>A−</button><button type="button" data-act="size" data-d="1" aria-label="${t.bigger}" ${saved.size >= SIZES.length - 1 ? "disabled" : ""}>A+</button></span>`;
+}
 function readView(b, ch){
   const t = UI[b.lang];
   if (ch.pages) return `
-  <button type="button" class="listen" id="listen" data-act="listen" aria-pressed="false" aria-label="${LISTEN[b.lang]}" ${window.speechSynthesis || b.album ? "" : "hidden"}><svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-stop" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
+  <button type="button" class="listen" id="listen" data-act="listen" aria-pressed="false" aria-label="${LISTEN[b.lang]}" ${window.speechSynthesis || b.album ? "" : "hidden"}><svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-stop" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>${sizeBtns(t)}
   <button type="button" class="back arrow" data-act="book" data-id="${b.id}" aria-label="${t.back}"><svg viewBox="0 0 84 60" aria-hidden="true"><path d="M6 30 L32 6 V21 H78 V39 H32 V54 Z"/></svg></button>
   <article class="page reader album" data-g="${gradeOf(b)}" lang="${b.lang}">
     <div id="pager" class="apager"><img id="aimg" class="aimg" alt=""><p id="atext" class="atext"></p></div>
@@ -1386,7 +1450,7 @@ function readView(b, ch){
     <button type="button" class="cta" data-act="quiz" id="toquiz" hidden>${t.goShort}</button>
   </article>`;
   return `
-  <button type="button" class="listen" id="listen" data-act="listen" aria-pressed="false" aria-label="${LISTEN[b.lang]}" ${window.speechSynthesis || b.album ? "" : "hidden"}><svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-stop" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
+  <button type="button" class="listen" id="listen" data-act="listen" aria-pressed="false" aria-label="${LISTEN[b.lang]}" ${window.speechSynthesis || b.album ? "" : "hidden"}><svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-stop" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>${sizeBtns(t)}
   <button type="button" class="back arrow" data-act="book" data-id="${b.id}" aria-label="${t.back}"><svg viewBox="0 0 84 60" aria-hidden="true"><path d="M6 30 L32 6 V21 H78 V39 H32 V54 Z"/></svg></button>
   <article class="page reader" lang="${b.lang}">
     <div class="pager" id="pager"><div class="flow" id="flow">
@@ -1413,6 +1477,7 @@ function layoutPager(){
   flow.style.columnWidth = W + "px"; flow.style.columnGap = GAP + "px";
   view.w = W;
   view.pages = Math.max(1, Math.round((flow.scrollWidth + GAP) / (W + GAP)));
+  if (view.restoreF != null){ view.p = view.pages > 1 ? Math.round(view.restoreF * (view.pages - 1)) : 0; view.restoreF = null; }
   view.p = Math.min(view.p || 0, view.pages - 1);
   showPage();
 }
@@ -1432,6 +1497,7 @@ function showPage(){
     pgr.classList.remove("in-l", "in-r");
     if (dir){ void pgr.offsetWidth; pgr.classList.add(dir > 0 ? "in-r" : "in-l"); }
     if (album[view.p + 1]) new Image().src = album[view.p + 1].img;
+    rememberPos();
     return;
   }
   const flow = document.getElementById("flow"); if (!flow) return;
@@ -1443,6 +1509,7 @@ function showPage(){
   if (cn) cn.disabled = last;
   document.getElementById("toquiz").hidden = !last;
   hideTip();
+  rememberPos();
 }
 function turn(d){
   if (view.name !== "read") return;
@@ -1504,24 +1571,29 @@ function quizView(b, ch){
   return `
   <button type="button" class="back${b.album ? " arrow" : ""}" data-act="read" data-id="${b.id}" data-n="${ch.n}"${b.album ? ` aria-label="${t.back}"` : ""}>←${b.album ? "" : ` ${t.chapter} ${ch.n}`}</button>
   <section class="page${b.album ? " big" : ""}" lang="${b.lang}">
+    ${qListenBtn(b.lang)}
     <div class="dots" aria-hidden="true">${dots}</div>
     ${b.album ? "" : `<span class="badge">${t.types[q.type]}</span>`}
     ${q.quote ? `<p class="quote">${esc(q.quote)}</p>` : ""}
     <p class="qtext">${esc(q.q)}</p>
     <div class="opts">${opts}</div>
+    <p class="lmsg" id="lmsg" hidden role="status"></p>
     ${fb}
   </section>`;
 }
 
 function doneView(b, ch){
-  const t = UI[b.lang], z = view.quiz;
+  const t = UI[b.lang], z = view.quiz, end = ch.n >= b.totalChapters;
+  const nb = end ? nextBookFor(b) : null;
   return `
   <section class="page done" lang="${b.lang}">
     ${saved.style === "d" ? '<img class="punt" src="img/punt.png" alt="">' : GUIDE}
     <h2>${t.doneT}</h2>
     <p class="score">${z.first} / ${ch.questions.length}</p>
     <p>${t.first}</p>
-    <p>${ch.n < b.totalChapters ? `${t.doneNext} ${ch.n + 1}.` : t.doneEnd}</p>
+    <p>${end ? t.doneEnd : `${t.doneNext} ${ch.n + 1}.`}</p>
+    ${end ? `<p class="gems">💎 ${t.treasureGot.replace("#", (saved.treasure || {})[b.id] || TREASURE_GEMS)}</p><p>${t.gemsTotal.replace("#", gemsTotal())}</p>` : ""}
+    ${end ? (nb ? `<div class="nextbook"><p><b>${t.nextBook}</b></p><p>${t.nextBookP}</p><p><b>${esc(nb.title)}</b></p><button type="button" class="cta" data-act="book" data-id="${nb.id}">${t.readNext}</button></div>` : `<div class="nextbook"><p>${t.noNext}</p></div>`) : ""}
     <button type="button" class="cta" data-act="book" data-id="${b.id}">${t.toBook}</button>
   </section>`;
 }
@@ -1529,6 +1601,11 @@ function doneView(b, ch){
 /* ---------- listen: the device's own voice for now. Later, say() can play an mp3 from a manifest instead ---------- */
 const synth = window.speechSynthesis; let talk = null;
 const LISTEN = {ca:"Escolta la pàgina", es:"Escuchar la página", en:"Listen to the page"};
+const LISTEN_Q = {ca:"Escolta la pregunta", es:"Escuchar la pregunta", en:"Listen to the question"};
+function qListenBtn(lang){
+  if (!window.speechSynthesis) return "";
+  return `<button type="button" class="listen" id="listen" data-act="qlisten" aria-pressed="false" aria-label="${LISTEN_Q[lang]}"><svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-stop" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>`;
+}
 const LCODE = {ca:"ca-ES", es:"es-ES", en:"en-GB"};
 const NOVOICE = {ca:"Aquest dispositiu no té veu en català.", es:"Este dispositivo no tiene voz en castellano.", en:"This device has no English voice."};
 function pickVoice(lang){
@@ -1614,22 +1691,49 @@ function toggleTalk(){
   document.getElementById("listen").setAttribute("aria-pressed", "true");
   if (synth) synth.cancel(); talkStep();
 }
+function toggleQTalk(){
+  if (talk) return stopTalk();
+  let b, q, order, answered;
+  if (view.name === "quiz"){ b = book(view.id); q = b.chapters.find(c => c.n === view.n).questions[view.quiz.cur]; order = view.quiz.order; answered = view.quiz.answered; }
+  else if (view.name === "reinforce"){ const it = view.r.items[view.r.cur]; b = it.b; q = it.q; order = view.r.order; answered = view.r.answered; }
+  else return;
+  if (!synth) return;
+  const msg = document.getElementById("lmsg");
+  if (synth.getVoices().length && !pickVoice(b.lang)){ if (msg){ msg.textContent = NOVOICE[b.lang]; msg.hidden = false; } return; }
+  if (msg) msg.hidden = true;
+  const t = UI[b.lang];
+  const text = answered ? `${answered.ok ? t.right : t.wrong} ${q.options[answered.i].why}`
+    : [q.quote, q.q, ...order.map(i => q.options[i].t)].filter(Boolean).join(". ");
+  talk = {};
+  const bt = document.getElementById("listen"); if (bt) bt.setAttribute("aria-pressed", "true");
+  synth.cancel(); say(text, b.lang, gradeOf(b) <= 2, () => stopTalk());
+}
 if (synth && synth.getVoices) synth.getVoices();
 
 
 /* ---------- reinforcement: more questions of the kind the child misses most, from books already finished ---------- */
 function rfPool(g){
   const out = [];
-  BOOKS.filter(b => gradeOf(b) === g).forEach(b => b.chapters.forEach(ch => { if (isDone(b.id, ch.n)) ch.questions.forEach(q => out.push({b, ch, q})); }));
+  BOOKS.filter(b => gradeOf(b) === g).forEach(b => b.chapters.forEach(ch => { if (isDone(b.id, ch.n)) ch.questions.forEach((q, qi) => out.push({b, ch, q, qi})); }));
   return out;
 }
-function rfWeight(t){ const m = saved.miss[t] || 0, h = saved.hit[t] || 0; return 1 + 4 * m / (m + h + 1); }
+/* Reforç selection weight: kinds the child misses most, the specific
+   questions they have failed before, and inference/vocabulary over
+   literal recall, so the mix is less literal when the bank allows it. */
+function rfWeight(x){
+  const m = saved.miss[x.q.type] || 0, h = saved.hit[x.q.type] || 0;
+  const typeF = x.q.type === "infer" ? 1.6 : x.q.type === "vocab" ? 1.4 : 0.7;
+  const failed = Math.min(3, ((saved.qmiss || {})[qKey(x.b, x.ch, x.qi)] || {}).c || 0);
+  return typeF * (1 + 4 * m / (m + h + 1)) * (1 + failed);
+}
 function startReinforce(g){
-  const pool = rfPool(g), items = [];
+  const pool = rfPool(g), items = [], seenQ = new Set();
   while (items.length < 5 && pool.length){
-    const w = pool.map(x => rfWeight(x.q.type)), tot = w.reduce((a, c) => a + c, 0);
+    const w = pool.map(rfWeight), tot = w.reduce((a, c) => a + c, 0);
     let r = Math.random() * tot, i = 0; while (i < pool.length - 1 && (r -= w[i]) > 0) i++;
-    items.push(pool.splice(i, 1)[0]);
+    const x = pool.splice(i, 1)[0], k = x.b.lang + "|" + x.q.q.trim().toLowerCase();
+    if (seenQ.has(k)) continue;
+    seenQ.add(k); items.push(x);
   }
   view = {name:"reinforce", g, r:{items, queue:items.map((_, i) => i), cur:null, order:[], answered:null, first:0, seen:{}}};
   rfNext();
@@ -1644,8 +1748,8 @@ function rfNext(){
 function rfAnswer(i){
   const z = view.r, it = z.items[z.cur], ok = !!it.q.options[i].ok;
   z.answered = {i, ok};
-  if (ok){ if (!z.seen[z.cur]){ z.first++; saved.hit[it.q.type] = (saved.hit[it.q.type] || 0) + 1; logQ(it.q.type, true); gsRec(gradeOf(it.b), true); save(); } }
-  else { z.queue.push(z.cur); saved.miss[it.q.type] = (saved.miss[it.q.type] || 0) + 1; logQ(it.q.type, false); gsRec(gradeOf(it.b), false); save(); }
+  if (ok){ if (!z.seen[z.cur]){ z.first++; clearQMiss(it.b, it.ch, it.qi); saved.hit[it.q.type] = (saved.hit[it.q.type] || 0) + 1; logQ(it.q.type, true); gsRec(gradeOf(it.b), true); save(); } }
+  else { requeue(z.queue, z.cur); noteQMiss(it.b, it.ch, it.qi); saved.miss[it.q.type] = (saved.miss[it.q.type] || 0) + 1; logQ(it.q.type, false); gsRec(gradeOf(it.b), false); save(); }
   z.seen[z.cur] = true; render();
 }
 function rfView(){
@@ -1657,14 +1761,17 @@ function rfView(){
     return `<button type="button" class="${cls}" data-act="rfanswer" data-i="${i}" ${z.answered ? "disabled" : ""}>${esc(o.t)}</button>`; }).join("");
   let fb = "";
   if (z.answered){ const o = q.options[z.answered.i];
-    fb = `<div class="fb ${o.ok ? "" : "bad"}" role="status"><strong>${o.ok ? t.right : t.wrong}</strong>${esc(o.why)}${o.ok ? "" : `<span class="again">${t.again} ${t.left.replace("#", z.max - z.shown)}</span>`}</div><button type="button" class="cta" data-act="rfnext">${t.next}</button>`; }
+    fb = `<div class="fb ${o.ok ? "" : "bad"}" role="status"><strong>${o.ok ? t.right : t.wrong}</strong>${esc(o.why)}${o.ok ? "" : `<span class="again">${t.again}</span>`}</div><button type="button" class="cta" data-act="rfnext">${t.next}</button>`; }
   return `
   <button type="button" class="back arrow" data-act="games" data-g="${view.g}" aria-label="${t.back}"><svg viewBox="0 0 84 60" aria-hidden="true"><path d="M6 30 L32 6 V21 H78 V39 H32 V54 Z"/></svg></button>
   <section class="page${b.album ? " big" : ""}" lang="${b.lang}">
+    ${qListenBtn(b.lang)}
     <div class="dots" aria-hidden="true">${dots}</div>
     <span class="badge">${esc(b.title)} · ${t.types[q.type]}</span>
+    ${q.quote ? `<p class="quote">${esc(q.quote)}</p>` : ""}
     <p class="qtext">${esc(q.q)}</p>
     <div class="opts">${opts}</div>
+    <p class="lmsg" id="lmsg" hidden role="status"></p>
     ${fb}
   </section>`;
 }
@@ -1701,8 +1808,18 @@ function dictView(g, l){
   const pool = wordPool(g, l), U = uiL(l), age = ageL(l, g), lname = l === "all" ? "Tots els idiomes" : (LANGS.find(x => x[0] === l) || [, l])[1];
   const items = pool.map(x => ({w:WN(x.v.w), def:x.v.def, lang:x.b.lang, age:!!x.b.age, got:!!(x.ch && isDone(x.b.id, x.ch.n))}));
   const L = w => { const c = w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase()[0] || "#"; return /[A-Z]/.test(c) ? c : "#"; };
-  items.sort((a, b) => a.w.localeCompare(b.w, "ca"));
-  const by = {}; items.forEach(it => (by[L(it.w)] = by[L(it.w)] || []).push(it));
+  const seenD = new Map();
+  items.forEach(it => {
+    const k = it.lang + "|" + it.w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N} ]/gu, "").trim();
+    const old = seenD.get(k);
+    if (!old){ seenD.set(k, it); return; }
+    if (it.got && !old.got){ it.age = it.age || old.age; seenD.set(k, it); return; }
+    old.age = old.age || it.age; old.got = old.got || it.got;
+    if (it.def.length > old.def.length) old.def = it.def;
+  });
+  const uniq = Array.from(seenD.values());
+  uniq.sort((a, b) => a.w.localeCompare(b.w, "ca"));
+  const by = {}; uniq.forEach(it => (by[L(it.w)] = by[L(it.w)] || []).push(it));
   const letters = Object.keys(by).sort();
   const tag = it => l === "all" ? `<span class="dtag ${it.lang}">${it.lang.toUpperCase()}</span>` : "";
   const body = letters.map(c => `<section class="dsec" id="dL-${c}" data-c="${c}"><div class="dcap">${c}</div>${by[c].map(it => `<p class="dent" lang="${it.lang}"><span class="dw">${esc(it.w)}</span>${tag(it)}${it.age ? `<i class="dstar" title="Paraula bàsica d'aquesta edat">★</i>` : ""}${it.got ? `<span class="dgot">✓</span>` : ""} <span class="dsep">—</span> <span class="dd">${esc(it.def)}</span></p>`).join("")}</section>`).join("");
@@ -1713,7 +1830,7 @@ function dictView(g, l){
       <img src="img/dic-fons2.jpg" alt="">
       <div class="dscroll" tabindex="0">${body || '<p class="dd">${UIX[U].empty}</p>'}<p class="dleg"><i class="dstar">★</i> ${UIX[U].legend(age)} &nbsp; <span class="dgot">✓</span> ${UIX[U].read}</p></div>
       <div class="dstrip" role="group" aria-label="Lletres">${strip}</div>
-      <div class="dinfo">${age} · ${lname} · ${items.length} ${UIX[U].words}</div>
+      <div class="dinfo">${age} · ${lname} · ${uniq.length} ${UIX[U].words}</div>
     </div>
     <button type="button" class="back arrow onimg" data-act="tolang" data-mode="dict" aria-label="Enrere"><svg viewBox="0 0 84 60" aria-hidden="true"><path d="M6 30 L32 6 V21 H78 V39 H32 V54 Z"/></svg></button>
   </div>`;
@@ -1742,7 +1859,7 @@ function wNext(){
 function wAnswer(i){
   const z = view.w, it = z.items[z.cur], ok = !!it.opts[i].ok;
   z.answered = {i, ok};
-  if (ok){ if (!z.seen[z.cur]) z.first++; } else z.queue.push(z.cur);
+  if (ok){ if (!z.seen[z.cur]) z.first++; } else requeue(z.queue, z.cur);
   z.seen[z.cur] = true; render();
 }
 function wordsView(){
@@ -2084,13 +2201,22 @@ function render(){
 }
 window.addEventListener("resize", () => { if (view.name === "dict") { clearTimeout(window._rz); window._rz = setTimeout(render, 150); } });
 function enter(){ if (P.active && curP()) go({name:"courses"}); else go({name:"login"}); }
-function go(v){ if (v.name === "shelf" && isLocked(v.g)) v = {name:"courses"}; view = v; render(); window.scrollTo(0, 0); }
+function go(v){
+  if (v.name === "shelf" && isLocked(v.g)) v = {name:"courses"};
+  if (v.name === "read"){
+    const pos = (saved.pos || {})[v.id];
+    if (!v.fresh && pos && pos.n === v.n && !isDone(v.id, v.n)){ v.p = pos.p || 0; v.restoreF = pos.f; }
+    else { v.p = 0; v.restoreF = null; }
+    delete v.fresh;
+  }
+  view = v; render(); window.scrollTo(0, 0);
+}
 
 /* ---------- quiz logic: a wrong answer sends the question back to the queue ---------- */
 function startQuiz(){
   const ch = book(view.id).chapters.find(c => c.n === view.n);
   const queue = ch.questions.map((_, i) => i);
-  // cada encert omple una ratlla i un error no en treu cap; la pregunta fallada torna al final amb les respostes barrejades d'una altra manera.
+  // cada encert omple una ratlla i un error no en treu cap; la pregunta fallada torna d'aquí a unes quantes preguntes (requeue), amb les respostes barrejades d'una altra manera, i queda apuntada per al Reforç.
   // Hi ha com a màxim el doble de preguntes que ratlles (4 → 8, 5 → 10): si no s'omplen totes, cal tornar a llegir el capítol.
   view = {name:"quiz", id:view.id, n:view.n, quiz:{queue, cur:null, order:[], answered:null, first:0, seen:{}, good:{}, shown:0, max:queue.length * 2, last:{}}};
   nextQuestion();
@@ -2099,7 +2225,7 @@ function nextQuestion(){
   const z = view.quiz, b = book(view.id), ch = b.chapters.find(c => c.n === view.n);
   if (!z.queue.length){
     if (!isDone(b.id, ch.n)) logDay().c++;
-    saved.done[b.id] = Array.from(new Set([...(saved.done[b.id] || []), ch.n])); save();
+    saved.done[b.id] = Array.from(new Set([...(saved.done[b.id] || []), ch.n])); clearPos(b.id, ch.n); awardTreasure(b); save();
     view.name = "done"; render(); window.scrollTo(0, 0); return;
   }
   if (z.queue.length > z.max - z.shown){ const d = logDay(); d.f = (d.f || 0) + 1; save(); view.name = "qfail"; render(); window.scrollTo(0, 0); return; }
@@ -2113,8 +2239,8 @@ function answer(i){
   const z = view.quiz, ch = book(view.id).chapters.find(c => c.n === view.n), q = ch.questions[z.cur];
   const ok = !!q.options[i].ok;
   z.answered = {i, ok};
-  if (ok){ z.good[z.cur] = true; if (!z.seen[z.cur]){ z.first++; saved.hit[q.type] = (saved.hit[q.type] || 0) + 1; logQ(q.type, true); gsRec(gradeOf(book(view.id)), true); save(); } }
-  else { z.queue.push(z.cur); saved.miss[q.type] = (saved.miss[q.type] || 0) + 1; logQ(q.type, false); gsRec(gradeOf(book(view.id)), false); save(); }
+  if (ok){ z.good[z.cur] = true; if (!z.seen[z.cur]){ z.first++; clearQMiss(book(view.id), ch, z.cur); saved.hit[q.type] = (saved.hit[q.type] || 0) + 1; logQ(q.type, true); gsRec(gradeOf(book(view.id)), true); save(); } }
+  else { requeue(z.queue, z.cur); noteQMiss(book(view.id), ch, z.cur); saved.miss[q.type] = (saved.miss[q.type] || 0) + 1; logQ(q.type, false); gsRec(gradeOf(book(view.id)), false); save(); }
   z.seen[z.cur] = true;
   render();
 }
@@ -2126,7 +2252,7 @@ function qfailView(b, ch){
     <h2>${t.failT}</h2>
     <p class="score">${got} / ${ch.questions.length}</p>
     <p>${t.failP}</p>
-    <button type="button" class="cta" data-act="read" data-id="${b.id}" data-n="${ch.n}">${t.reread}</button>
+    <button type="button" class="cta" data-act="read" data-id="${b.id}" data-n="${ch.n}" data-fresh="1">${t.reread}</button>
     <button type="button" class="plink" data-act="book" data-id="${b.id}">${t.toBook}</button>
   </section>`;
 }
@@ -2193,8 +2319,9 @@ document.addEventListener("click", e => {
   }
   else if (a === "shelf") go({name:"shelf", g:+el.dataset.g});
   else if (a === "book") go({name:"book", id:el.dataset.id});
-  else if (a === "read") go({name:"read", id:el.dataset.id, n:+el.dataset.n});
+  else if (a === "read") go({name:"read", id:el.dataset.id, n:+el.dataset.n, fresh:el.dataset.fresh === "1"});
   else if (a === "listen") toggleTalk();
+  else if (a === "qlisten") toggleQTalk();
   else if (a === "quiz") startQuiz();
   else if (a === "rf") startReinforce(+el.dataset.g);
   else if (a === "dict") go({name:"dict", g:+el.dataset.g, l:SEL.l});
@@ -2230,7 +2357,7 @@ document.addEventListener("click", e => {
   else if (a === "prevp") turn(-1);
   else if (a === "nextp") turn(1);
   else if (a === "closeSheet") closeSheet();
-  else if (a === "size"){ saved.size = Math.max(0, Math.min(SIZES.length - 1, saved.size + (+el.dataset.d))); save(); applyStyle(); }
+  else if (a === "size"){ saved.size = Math.max(0, Math.min(SIZES.length - 1, saved.size + (+el.dataset.d))); save(); if (view.name === "read" && view.pages > 1) view.restoreF = (view.p || 0) / (view.pages - 1); applyStyle(); render(); }
 });
 
 applyStyle(); render();

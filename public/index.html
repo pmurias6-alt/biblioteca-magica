@@ -550,6 +550,68 @@ body.gm .score{color:#7a2e12;font-family:var(--display,serif)}
 .nextbook{margin-top:18px;padding:14px;border:2px dashed #c9993f;border-radius:var(--radius);background:rgba(255,214,90,.14)}
 .nextbook p{margin:0 0 4px}
 .nextbook .cta{margin-top:10px}
+
+/* ===== Fase B (producte): moviment, profunditat i poliment visual ===== */
+/* dust of golden sparkles drifting over full-screen scenes (map, pickers) */
+.dscene::after,.langscr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background-image:radial-gradient(circle,rgba(255,226,150,.85) 1.3px,transparent 1.8px),radial-gradient(circle,rgba(255,240,200,.55) 1px,transparent 1.5px),radial-gradient(circle,rgba(255,214,110,.4) 2px,transparent 2.6px);
+  background-size:190px 190px,130px 130px,270px 270px;background-position:0 0,40px 70px,90px 20px}
+.dscene>*,.langscr>*{position:relative;z-index:2}
+.dscene>.dback{z-index:3}
+/* the seal a child earns: a small celebration */
+.sealwin{display:inline-block;font-family:var(--display);font-size:1.15rem;padding:6px 14px;border-radius:999px;background:linear-gradient(160deg,rgba(255,214,90,.35),rgba(255,214,90,.12));border:2px solid #c9993f}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @keyframes dustDrift{from{background-position:0 0,40px 70px,90px 20px}to{background-position:30px -190px,80px -120px,140px -250px}}
+  .dscene::after,.langscr::after{animation:dustDrift 26s linear infinite}
+  /* living hero: a very slow breathing zoom on the home scene */
+  @keyframes kenburns{from{transform:scale(1.04)}to{transform:scale(1.13) translateY(-1.5%)}}
+  .scene.photo>img:first-of-type{animation:kenburns 38s ease-in-out infinite alternate}
+  /* shelf covers rise in, one after another */
+  @keyframes shelfIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .covers li{animation:shelfIn .5s cubic-bezier(.2,.8,.3,1) both}
+  .covers li:nth-child(2){animation-delay:.05s}.covers li:nth-child(3){animation-delay:.1s}.covers li:nth-child(4){animation-delay:.15s}
+  .covers li:nth-child(5){animation-delay:.2s}.covers li:nth-child(6){animation-delay:.25s}.covers li:nth-child(7){animation-delay:.3s}
+  .covers li:nth-child(8){animation-delay:.35s}.covers li:nth-child(9){animation-delay:.4s}.covers li:nth-child(10){animation-delay:.45s}
+  .covers li:nth-child(11){animation-delay:.5s}.covers li:nth-child(12){animation-delay:.55s}.covers li:nth-child(n+13){animation-delay:.6s}
+  .cb{transition:transform .25s ease,box-shadow .25s ease}
+  .cb:not([disabled]):hover,.cb:not([disabled]):focus-visible{transform:translateY(-7px) rotate(-1.2deg)}
+  .book{transition:transform .18s ease}
+  .book:not([disabled]):hover{transform:translateY(-2px)}
+  /* chapter list and game cards glide in */
+  .chapters>*{animation:shelfIn .45s cubic-bezier(.2,.8,.3,1) both}
+  .chapters>*:nth-child(2){animation-delay:.05s}.chapters>*:nth-child(3){animation-delay:.1s}.chapters>*:nth-child(4){animation-delay:.15s}
+  .chapters>*:nth-child(5){animation-delay:.2s}.chapters>*:nth-child(6){animation-delay:.25s}.chapters>*:nth-child(n+7){animation-delay:.3s}
+  .gwrap>*{animation:shelfIn .45s cubic-bezier(.2,.8,.3,1) both}
+  .gwrap>*:nth-child(2){animation-delay:.05s}.gwrap>*:nth-child(3){animation-delay:.1s}.gwrap>*:nth-child(4){animation-delay:.15s}
+  .gwrap>*:nth-child(n+5){animation-delay:.2s}
+  /* en Punt: his bubble pops in, and he nods along */
+  @keyframes bubbleIn{from{opacity:0;transform:scale(.85) translateY(6px)}to{opacity:1;transform:none}}
+  .say .bubble{animation:bubbleIn .45s cubic-bezier(.2,1.35,.4,1) both;transform-origin:left center}
+  @keyframes puntNod{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg) translateY(-2px)}}
+  .say img.punt{animation:puntNod 3.4s ease-in-out infinite}
+  .done img.punt{animation:puntNod 3s ease-in-out infinite}
+  /* chapter illustration reveals itself as the chapter opens */
+  @keyframes chimgIn{from{opacity:0;transform:scale(.985) translateY(8px)}to{opacity:1;transform:none}}
+  .chimg{animation:chimgIn .6s ease both}
+  /* quiz: options settle in one by one, feedback blooms */
+  @keyframes optIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .opts .opt{animation:optIn .3s ease both}
+  .opts .opt:nth-child(2){animation-delay:.05s}.opts .opt:nth-child(3){animation-delay:.1s}
+  @keyframes fbIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  .fb{animation:fbIn .32s cubic-bezier(.2,1.2,.4,1) both}
+  /* the earned seal pops with a golden glow */
+  @keyframes sealPop{0%{opacity:0;transform:scale(.5) rotate(-6deg)}60%{transform:scale(1.12) rotate(2deg)}100%{opacity:1;transform:none}}
+  @keyframes sealGlow{from{text-shadow:0 0 0 rgba(255,200,60,0)}to{text-shadow:0 0 14px rgba(255,200,60,.85)}}
+  .sealwin{animation:sealPop .7s cubic-bezier(.2,1.4,.4,1) both, sealGlow 1.6s ease-in-out .7s infinite alternate}
+  /* a slow sheen of light crosses the book cover header */
+  .cover{position:relative;overflow:hidden}
+  .cover::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);animation:sheen 7s ease-in-out infinite}
+  @keyframes sheen{0%,55%{left:-60%}85%,100%{left:115%}}
+  .cta{transition:transform .12s ease}
+  .cta:active{transform:scale(.97)}
+}
 </style>
 </head>
 <body data-style="a">
@@ -582,6 +644,9 @@ body.gm .score{color:#7a2e12;font-family:var(--display,serif)}
 <script src="books/nous6d-ca.js"></script>
 <script src="books/nous6d-es.js"></script>
 <script src="books/nous6d-en.js"></script>
+<script src="books/nous7-albums.js"></script>
+<script src="books/nous7-ca.js"></script>
+<script src="books/nous7-en.js"></script>
 <script>
 /* ---------- DATA: one object per book (in the real site, one JSON file each) ---------- */
 const BOOKS = [
@@ -1491,7 +1556,7 @@ function readView(b, ch){
   <button type="button" class="back arrow" data-act="book" data-id="${b.id}" aria-label="${t.back}"><svg viewBox="0 0 84 60" aria-hidden="true"><path d="M6 30 L32 6 V21 H78 V39 H32 V54 Z"/></svg></button>
   <article class="page reader" lang="${b.lang}">
     <div class="pager" id="pager"><div class="flow" id="flow">
-      ${ch.image ? `<img class="chimg" src="${ch.image}" alt="${esc(ch.imageAlt)}" onload="layoutPager()">` : ""}
+      ${ch.image ? `<img class="chimg" src="${ch.image}" alt="${esc(ch.imageAlt)}" onload="layoutPager()" onerror="this.style.display='none'">` : ""}
       <h2>${esc(ch.title)}</h2>
       <div class="text">${textHtml(ch)}</div>
     </div></div>
@@ -1650,7 +1715,7 @@ function doneView(b, ch){
     <h2>${t.doneT}</h2>
     <p class="score">${z.first} / ${ch.questions.length}</p>
     <p>${t.first}</p>
-    ${sl ? `<p>${sl === "or" ? "🏅 " + t.sealOr : sl === "plata" ? "🥈 " + t.sealPlata : "📜 " + t.seal}</p>` : ""}
+    ${sl ? `<p class="sealwin">${sl === "or" ? "🏅 " + t.sealOr : sl === "plata" ? "🥈 " + t.sealPlata : "📜 " + t.seal}</p>` : ""}
     ${bx > 0 ? `<p>💎 +${bx} ${t.bonusG}</p>` : ""}
     <p>${end ? t.doneEnd : `${t.doneNext} ${ch.n + 1}.`}</p>
     ${end ? `<p class="gems">💎 ${t.treasureGot.replace("#", (saved.treasure || {})[b.id] || TREASURE_GEMS)}</p><p>${t.gemsTotal.replace("#", gemsTotal())}</p>` : ""}

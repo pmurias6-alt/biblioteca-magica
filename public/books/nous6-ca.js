@@ -12,7 +12,7 @@ window.NEW6 = (window.NEW6 || []).concat([{
     paragraphs: [
       "A Pedralta hi havia set fonts, i cadascuna tenia nom: la Gran, la Freda, la dels Aucells, la Moixa, la Closa, la del Pedrer i la Vella. Els avis deien que, si una mala tarda en rajava només un fil, ja es podia anar preparant el poble per a la sequera.",
       "Aquell dilluns de juny, la Neus va arribar a la font de la plaça amb dos cànters buits. Va obrir l'aixeta de bronze i va esperar. Només va caure una gota, i després una altra, i després res.",
-      "—Ja és la segona que s'asseca aquesta setmana —va dir el senyor Anselm, el fontaner, rascant-se el cap—. Primer la Vella, ara la Gran. No és normal. Quan jo era petit, la Gran no havia parat mai de raja, ni en l'any de la gelada.",
+      "—Ja és la segona que s'asseca aquesta setmana —va dir el senyor Anselm, el fontaner, rascant-se el cap—. Primer la Vella, ara la Gran. No és normal. Quan jo era petit, la Gran no havia parat mai de rajar, ni en l'any de la gelada.",
       "La Neus tenia dotze anys, trenes mal fetes i una dèria: saber d'on venia tot. D'on venia el pa, d'on venia la pluja, d'on venia l'aigua de la font. Va treure la llibreta de la butxaca i va escriure: «Dues fonts seques. Cinc que encara rajaven».",
       "—Les fonts no s'assequen sense motiu —va dir en veu alta.",
       "—Tens raó —va contestar l'Anselm—. Però el motiu és a dalt, a la muntanya, i ningú no hi puja des que van tancar la mina.",
@@ -26,19 +26,19 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {w: "s'enfilava", def: "Enfilar-se: pujar per un lloc dret o costerut."}
     ],
     questions: [
-      {type: "literal", q: "Quantes fonts hi havia a Pedralta i quantes s'havien assecat ja?", options: [
+      {type: "literal", p: 2, q: "Quantes fonts hi havia a Pedralta i quantes s'havien assecat ja?", options: [
         {t: "Set fonts, dues d'assecades", ok: true, why: "Hi havia set fonts i, després de la Vella i la Gran, en quedaven cinc que rajaven."},
         {t: "Set fonts, una d'assecada", why: "Al principi només s'havia assecat la Vella, però ara també la Gran: són dues."},
         {t: "Cinc fonts, cap d'assecada", why: "Cinc són les que encara rajaven, no les que hi havia en total."}]},
-      {type: "vocab", q: "Què vol dir «sequera»?", options: [
+      {type: "vocab", p: 0, q: "Què vol dir «sequera»?", options: [
         {t: "Molt de temps sense pluja i sense aigua suficient", ok: true, why: "És el que preocupa els avis: sense pluja, les fonts es queden sense aigua."},
         {t: "Una pluja molt forta", why: "Al contrari: la sequera és quan no plou prou."},
         {t: "Una font amb molt de cabal", why: "Una sequera és la manca d'aigua, no l'abundància."}]},
-      {type: "infer", q: "Què demostra la frase «Les fonts no s'assequen sense motiu» sobre la Neus?", options: [
+      {type: "infer", p: 4, q: "Què demostra la frase «Les fonts no s'assequen sense motiu» sobre la Neus?", options: [
         {t: "Que és curiosa i vol buscar la causa dels fets", ok: true, why: "A la Neus li agrada saber d'on ve tot: busca explicacions en lloc de resignar-se."},
         {t: "Que té por que el poble es quedi sense aigua", why: "Això podria ser veritat, però la frase expressa curiositat, no por."},
         {t: "Que vol marxar de Pedralta", why: "No hi ha cap indici que vulgui marxar: vol esbrinar què passa."}]},
-      {type: "literal", q: "Per què ningú no puja a la muntanya?", options: [
+      {type: "literal", p: 5, q: "Per què ningú no puja a la muntanya?", options: [
         {t: "Des que van tancar la mina no hi puja ningú", ok: true, why: "L'Anselm ho explica: ningú no hi puja des que van tancar la mina."},
         {t: "Perquè hi ha massa pins", why: "Els pins són al camí, però no són el motiu pel qual no hi va ningú."},
         {t: "Perquè la Neus ho ha prohibit", why: "La Neus és qui s'ho planteja, no qui ho prohibeix."}]}
@@ -65,19 +65,19 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {w: "estalactites", def: "Formacions de pedra que pengen del sostre d'una cova."}
     ],
     questions: [
-      {type: "literal", q: "Com saben la Neus i en Roc que van en la bona direcció?", options: [
+      {type: "literal", p: 3, q: "Com saben la Neus i en Roc que van en la bona direcció?", options: [
         {t: "Segueixen un rierol cap amunt", ok: true, why: "La Neus raona que, si el rierol baixa cap al poble, pujant-lo trobaran l'origen."},
         {t: "Segueixen un mapa dels pastors", why: "No tenen cap mapa: ho diu el text al principi."},
         {t: "Segueixen el fum d'una foguera", why: "No hi ha cap foguera: només aigua i senyals deixats pels pastors."}]},
-      {type: "vocab", q: "Què són «estalactites»?", options: [
+      {type: "vocab", p: 7, q: "Què són «estalactites»?", options: [
         {t: "Pedres allargades que pengen del sostre d'una cova", ok: true, why: "La llanterna il·lumina estalactites fines com agulles que pengen de la roca."},
         {t: "Peixos de cova", why: "No són animals: són formacions minerals."},
         {t: "Eines de miner", why: "Estan a la cova per natura, no les ha deixat cap miner."}]},
-      {type: "infer", q: "Què creus que és la canonada de ferro que veuen al fons de la galeria?", options: [
+      {type: "infer", p: 7, q: "Què creus que és la canonada de ferro que veuen al fons de la galeria?", options: [
         {t: "Una conducció que podria desviar l'aigua de les fonts", ok: true, why: "Fa pensar que algú ha canviat el camí de l'aigua: pot ser la causa de la sequera."},
         {t: "Un adorn de la mina", why: "Una canonada gruixuda de ferro no és un adorn: sembla funcional."},
         {t: "Un instrument musical", why: "No hi ha cap pista que ho faci pensar."}]},
-      {type: "literal", q: "Per què en Roc acompanya la Neus?", options: [
+      {type: "literal", p: 0, q: "Per què en Roc acompanya la Neus?", options: [
         {t: "Diu que algú ha de portar el mapa", ok: true, why: "És la seva excusa, tot i que no tenen mapa."},
         {t: "Perquè coneix el camí", why: "No el coneix: s'ha perdut a mitja pujada, segons ell."},
         {t: "Perquè li ho han manat els avis", why: "No ho diu el text: hi va per iniciativa pròpia."}]}
@@ -105,19 +105,19 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {w: "avaria", def: "Dany en una màquina o instal·lació que l'impedeix funcionar."}
     ],
     questions: [
-      {type: "literal", q: "Què té escrit el cartell que hi ha al costat de la vàlvula?", options: [
+      {type: "literal", p: 3, q: "Què té escrit el cartell que hi ha al costat de la vàlvula?", options: [
         {t: "«Empresa Aigües del Pirineu. Prohibit manipular»", ok: true, why: "És el text gravat al cartell, que la Neus anota a la llibreta."},
         {t: "«Perill: gas»", why: "El cartell no parla de gas: parla d'una empresa i d'una prohibició."},
         {t: "«Propietat de l'Ajuntament»", why: "L'empresa que figura al cartell no és l'ajuntament."}]},
-      {type: "vocab", q: "Què significa «avaria»?", options: [
+      {type: "vocab", p: 6, q: "Què significa «avaria»?", options: [
         {t: "Un dany que fa que una màquina no funcioni", ok: true, why: "En Roc pensa que potser és només això, i la Neus li respon que les avaries no tenen cartells."},
         {t: "Una pluja forta", why: "Una avaria és un problema tècnic, no un fenomen meteorològic."},
         {t: "Una mena de canonada", why: "No és una peça: és un problema d'una instal·lació."}]},
-      {type: "infer", q: "Per què respon la Neus que «les avaries no tenen cartells»?", options: [
+      {type: "infer", p: 7, q: "Per què respon la Neus que «les avaries no tenen cartells»?", options: [
         {t: "Perquè el cartell indica que algú ha instal·lat la vàlvula expressament", ok: true, why: "Un cartell que diu «Prohibit manipular» fa pensar en una instal·lació pensada i controlada per algú."},
         {t: "Perquè no sap què és una avaria", why: "Ho sap perfectament: fa servir el mot amb sentit."},
         {t: "Perquè el cartell és una broma", why: "Res no fa pensar que sigui una broma."}]},
-      {type: "literal", q: "Quina frase sent la Neus quan surt de la mina?", options: [
+      {type: "literal", p: 8, q: "Quina frase sent la Neus quan surt de la mina?", options: [
         {t: "«No toqueu res»", ok: true, why: "El vent li porta aquesta frase com una veu llunyana."},
         {t: "«Torneu al poble»", why: "No és la frase que sent: el text diu un altre avís."},
         {t: "«Qui sou?»", why: "No sent cap pregunta: sent un avís."}]}
@@ -147,19 +147,19 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {w: "barbeta", def: "Part de la cara que hi ha sota la boca."}
     ],
     questions: [
-      {type: "literal", q: "Què diu la frase escrita a la carpeta?", options: [
+      {type: "literal", p: 7, q: "Què diu la frase escrita a la carpeta?", options: [
         {t: "«Pedralta: abastiment privatitzat, tercera fase»", ok: true, why: "És el que llegeix la Neus quan la carpeta cau a terra."},
         {t: "«Pedralta: fonts restaurades, primera fase»", why: "No parla de restaurar: parla de privatitzar l'abastiment."},
         {t: "«Pedralta: sequera greu»", why: "La carpeta no parla del temps."}]},
-      {type: "vocab", q: "Què vol dir que l'abastiment és «privatitzat»?", options: [
+      {type: "vocab", p: 7, q: "Què vol dir que l'abastiment és «privatitzat»?", options: [
         {t: "Que l'aigua depèn d'una empresa privada", ok: true, why: "Vol dir que ha deixat de ser un servei del poble per passar a una empresa."},
         {t: "Que l'aigua és gratuïta", why: "Privatitzar no vol dir gratuït: de fet, sovint és al contrari."},
         {t: "Que l'aigua està amagada", why: "Privatitzat vol dir «de propietat privada», no amagat."}]},
-      {type: "infer", q: "Per què l'home recull la carpeta tan de pressa i deixa de somriure?", options: [
+      {type: "infer", p: 8, q: "Per què l'home recull la carpeta tan de pressa i deixa de somriure?", options: [
         {t: "Perquè no vol que els nens sàpiguen el que hi diu", ok: true, why: "El contingut de la carpeta el compromet: amaga alguna cosa."},
         {t: "Perquè té fred", why: "El text no parla del fred: el que canvia és el seu gest."},
         {t: "Perquè la carpeta és seva i li agrada", why: "La reacció és ràpida i seriosa: indica por que descobreixin el contingut."}]},
-      {type: "literal", q: "Què pensa la Neus quan llegeix «tercera fase»?", options: [
+      {type: "literal", p: 10, q: "Què pensa la Neus quan llegeix «tercera fase»?", options: [
         {t: "Que n'hi ha hagut una primera i una segona", ok: true, why: "Ho dedueix immediatament del mot «tercera»."},
         {t: "Que acaben d'arribar", why: "No: pensa que aquest pla ve de lluny."},
         {t: "Que és una paraula en un altre idioma", why: "El text no diu que no la comprengui."}]}
@@ -187,19 +187,19 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {w: "empolsegats", def: "Plens de pols perquè fa molt de temps que ningú els toca."}
     ],
     questions: [
-      {type: "literal", q: "Quanta aigua podia agafar l'empresa segons la concessió?", options: [
+      {type: "literal", p: 8, q: "Quanta aigua podia agafar l'empresa segons la concessió?", options: [
         {t: "La meitat de l'aigua disponible", ok: true, why: "El cabal màxim autoritzat era la meitat; la resta era per al poble."},
         {t: "Tota l'aigua", why: "Aquest és el problema: ara se n'emporta tota, però no estava permès."},
         {t: "Una quarta part", why: "El text diu «la meitat»."}]},
-      {type: "vocab", q: "Què vol dir «cabal»?", options: [
+      {type: "vocab", p: 8, q: "Què vol dir «cabal»?", options: [
         {t: "Quantitat d'aigua que passa en un temps", ok: true, why: "S'usa per mesurar com raja una font o un riu."},
         {t: "Una canonada", why: "El cabal és la quantitat d'aigua, no la peça per on passa."},
         {t: "Un document oficial", why: "El document és la concessió: el cabal és la quantitat d'aigua."}]},
-      {type: "infer", q: "Per què la secretària diu «Això no ho vaig signar jo»?", options: [
+      {type: "infer", p: 7, q: "Per què la secretària diu «Això no ho vaig signar jo»?", options: [
         {t: "Perquè el paper no està signat ni segellat per l'alcalde i això és irregular", ok: true, why: "Falta el segell de l'alcalde: el document no seria vàlid del tot."},
         {t: "Perquè no sap llegir", why: "El llegeix tres vegades: sap llegir perfectament."},
         {t: "Perquè no vol ajudar la Neus", why: "Al contrari: s'espanta i s'adona que passa alguna cosa."}]},
-      {type: "literal", q: "Què indica la nota escrita a mà sota el cabal màxim?", options: [
+      {type: "literal", p: 8, q: "Què indica la nota escrita a mà sota el cabal màxim?", options: [
         {t: "Que no es compleix el límit i s'ha desviat tota l'aigua", ok: true, why: "Diu «S'incompleix. Avui s'ha desviat tot»."},
         {t: "Que l'empresa ha tornat l'aigua al poble", why: "Diu el contrari: l'empresa s'ho emporta tot."},
         {t: "Que la concessió ha acabat", why: "La nota no parla d'una data final."}]}
@@ -229,19 +229,19 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {w: "pancarta", def: "Tela o cartell gran amb un missatge, perquè tothom el vegi."}
     ],
     questions: [
-      {type: "literal", q: "Per què l'alcalde diu que una foto no és suficient?", options: [
+      {type: "literal", p: 4, q: "Per què l'alcalde diu que una foto no és suficient?", options: [
         {t: "Perquè per fer una denúncia calen proves de més pes", ok: true, why: "L'alcalde ho explica així: una foto sola no és prou per a una denúncia."},
         {t: "Perquè no es veu bé", why: "No diu que la foto es vegi malament."},
         {t: "Perquè no creu la Neus", why: "No dubta d'ella: demana més proves."}]},
-      {type: "vocab", q: "Què és un «testimoni»?", options: [
+      {type: "vocab", p: 7, q: "Què és un «testimoni»?", options: [
         {t: "Una persona que ha vist alguna cosa i la pot explicar", ok: true, why: "Per això volen portar un testimoni de l'Ajuntament a la mina."},
         {t: "Un document oficial", why: "Un document és un paper: un testimoni és una persona."},
         {t: "Un objecte que s'usa per mesurar", why: "No és un objecte: és una persona."}]},
-      {type: "infer", q: "Què significa la frase final: «Ara era algú a qui tot el poble escoltava»?", options: [
+      {type: "infer", p: 9, q: "Què significa la frase final: «Ara era algú a qui tot el poble escoltava»?", options: [
         {t: "Que la Neus ha guanyat confiança i el poble la respecta", ok: true, why: "Ha passat de fer preguntes a ser escoltada per tothom."},
         {t: "Que tothom la mira mal", why: "El text diu que l'escolten, no que la critiquin."},
         {t: "Que ha deixat de tenir curiositat", why: "La curiositat és la que l'ha portat fins aquí."}]},
-      {type: "literal", q: "Quina proposta fa la mestra?", options: [
+      {type: "literal", p: 8, q: "Quina proposta fa la mestra?", options: [
         {t: "Que els alumnes preparin una pancarta per a la plaça", ok: true, why: "Vol que tothom del poble sàpiga què passa."},
         {t: "Que els nens pugin a la mina", why: "La mestra no proposa això: seria perillós."},
         {t: "Que es tanqui l'escola", why: "Això no s'esmenta."}]}
@@ -271,19 +271,19 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {w: "pendent", def: "Inclinació d'un terreny."}
     ],
     questions: [
-      {type: "literal", q: "Què fa l'Anselm amb la vàlvula?", options: [
+      {type: "literal", p: 4, q: "Què fa l'Anselm amb la vàlvula?", options: [
         {t: "La gira a poc a poc perquè l'aigua torni a baixar", ok: true, why: "Ho fa així perquè, si no, la canonada podria rebentar."},
         {t: "La trenca amb un martell", why: "L'Anselm no la trenca: l'obre amb cura."},
         {t: "La talla amb unes tisores", why: "No es talla: es gira la roda."}]},
-      {type: "vocab", q: "Què vol dir «retrunyir»?", options: [
+      {type: "vocab", p: 3, q: "Què vol dir «retrunyir»?", options: [
         {t: "Fer un soroll fort que s'allarga amb eco", ok: true, why: "A la galeria, el soroll de l'aigua se sent amb molta força."},
         {t: "Fer un soroll fluix", why: "Retrunyir és fort, no fluix."},
         {t: "No fer soroll", why: "És justament el contrari."}]},
-      {type: "infer", q: "Per què creus que hi ha un rètol nou a l'entrada de la mina?", options: [
+      {type: "infer", p: 1, q: "Per què creus que hi ha un rètol nou a l'entrada de la mina?", options: [
         {t: "Perquè algú ha intentat evitar que ningú més hi entri", ok: true, why: "El rètol apareix just després que el poble hagi començat a investigar: vol impedir-ho."},
         {t: "Perquè han reformat la mina", why: "No hi ha cap pista de reformes."},
         {t: "Perquè els pastors el van posar", why: "Els pastors no l'havien posat mai."}]},
-      {type: "literal", q: "Per què la senyora Mercè filma tota l'escena?", options: [
+      {type: "literal", p: 9, q: "Per què la senyora Mercè filma tota l'escena?", options: [
         {t: "Per tenir una prova que ningú no pugui negar", ok: true, why: "Diu: «Ara ningú no podrà dir que no ho sabia»."},
         {t: "Per fer una pel·lícula", why: "No és un joc: és una prova per a la denúncia."},
         {t: "Perquè l'alcalde ho mana", why: "No ho diu el text."}]}
@@ -309,19 +309,19 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {w: "antiga", def: "Que existeix des de fa molt de temps."}
     ],
     questions: [
-      {type: "literal", q: "Què va decidir el jutge?", options: [
+      {type: "literal", p: 0, q: "Què va decidir el jutge?", options: [
         {t: "Que l'empresa retirés la vàlvula, tornés l'aigua i pagués els danys", ok: true, why: "Aquesta és la sentència que dona la raó a Pedralta."},
         {t: "Que el poble pagués una multa", why: "És l'empresa, no el poble, qui ha de pagar."},
         {t: "Que la mina es tanqués per sempre", why: "No es diu res d'això a la sentència."}]},
-      {type: "vocab", q: "Què significa «sentència» en aquest text?", options: [
+      {type: "vocab", p: 0, q: "Què significa «sentència» en aquest text?", options: [
         {t: "La decisió final del jutge", ok: true, why: "És el resultat del judici, que dona la raó al poble."},
         {t: "Una frase llarga", why: "En aquest context no és una frase, és una decisió jurídica."},
         {t: "Una cançó popular", why: "No té res a veure amb música."}]},
-      {type: "infer", q: "Què vol expressar la Neus amb «Cap no s'ha assecat per sempre, perquè algú ha preguntat per què»?", options: [
+      {type: "infer", p: 5, q: "Què vol expressar la Neus amb «Cap no s'ha assecat per sempre, perquè algú ha preguntat per què»?", options: [
         {t: "Que preguntar i investigar pot ajudar a resoldre els problemes", ok: true, why: "El seu esforç per entendre què passava ha salvat les fonts."},
         {t: "Que les fonts ja no necessiten ningú", why: "La frase diu el contrari: calia algú que actués."},
         {t: "Que no vol tornar mai més a la mina", why: "No parla d'això."}]},
-      {type: "literal", q: "Per què la Neus decideix no parlar a la festa?", options: [
+      {type: "literal", p: 2, q: "Per què la Neus decideix no parlar a la festa?", options: [
         {t: "Prefereix deixar parlar l'aigua", ok: true, why: "Ho diu el text: «ella havia preferit deixar parlar a l'aigua»."},
         {t: "Perquè no li agrada la gent", why: "No es diu això: simplement prefereix el silenci de la font."},
         {t: "Perquè està malalta", why: "No hi ha cap pista de malaltia."}]}

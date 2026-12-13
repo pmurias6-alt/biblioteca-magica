@@ -181,6 +181,19 @@ body[data-style="c"] .state.done{color:#0d7a4d}
 .tools .audio{border:1.5px dashed currentColor;border-radius:999px;padding:6px 12px;margin-left:auto}
 .text p{font-size:var(--read-size);line-height:1.7;margin:1em 0;max-width:65ch}
 .vw{font:inherit;background:none;border:0;padding:0;color:inherit;border-bottom:2px dotted var(--bad);cursor:pointer}
+.text p.hl{background:rgba(242,193,78,.45);border-radius:6px;box-shadow:0 0 0 4px rgba(242,193,78,.45)}
+.tipbtn{margin-top:6px;background:#f2c14e;color:#1b1930;border:0;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer}
+.maproute{display:flex;flex-direction:column;gap:0;margin:14px 0}
+.mstop{display:flex;align-items:center;gap:12px;background:none;border:0;text-align:left;padding:8px 4px;position:relative;cursor:pointer}
+.mstop::before{content:"";position:absolute;left:23px;top:0;bottom:0;border-left:3px dashed var(--line)}
+.mstop:first-child::before{top:50%}.mstop:last-child::before{bottom:50%}
+.mdot{flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface);border:var(--border);display:grid;place-items:center;font-weight:800;z-index:1}
+.mstop.done .mdot{background:var(--accent);color:var(--accent-ink)}
+.mstop[disabled]{opacity:.55;cursor:default}
+.mlab small{display:block;color:var(--muted)}
+.sidebtn.m{left:50%;right:auto;top:auto;bottom:12px;transform:translateX(-50%)}
+.ffin{border:var(--border);border-radius:var(--radius);padding:10px 12px;margin:8px 0;background:var(--surface)}
+.ffin p{white-space:pre-wrap}
 .hint{font-size:.875rem;color:var(--page-muted);margin:0}
 .cta{display:block;width:100%;margin-top:18px;background:var(--accent);color:var(--accent-ink);border:var(--border);border-color:transparent;border-radius:var(--radius);padding:14px 16px;font-weight:700;font-size:1.0625rem;box-shadow:var(--shadow)}
 body[data-style="c"] .cta{border-color:#14121f}
@@ -537,6 +550,68 @@ body.gm .score{color:#7a2e12;font-family:var(--display,serif)}
 .nextbook{margin-top:18px;padding:14px;border:2px dashed #c9993f;border-radius:var(--radius);background:rgba(255,214,90,.14)}
 .nextbook p{margin:0 0 4px}
 .nextbook .cta{margin-top:10px}
+
+/* ===== Fase B (producte): moviment, profunditat i poliment visual ===== */
+/* dust of golden sparkles drifting over full-screen scenes (map, pickers) */
+.dscene::after,.langscr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background-image:radial-gradient(circle,rgba(255,226,150,.85) 1.3px,transparent 1.8px),radial-gradient(circle,rgba(255,240,200,.55) 1px,transparent 1.5px),radial-gradient(circle,rgba(255,214,110,.4) 2px,transparent 2.6px);
+  background-size:190px 190px,130px 130px,270px 270px;background-position:0 0,40px 70px,90px 20px}
+.dscene>*,.langscr>*{position:relative;z-index:2}
+.dscene>.dback{z-index:3}
+/* the seal a child earns: a small celebration */
+.sealwin{display:inline-block;font-family:var(--display);font-size:1.15rem;padding:6px 14px;border-radius:999px;background:linear-gradient(160deg,rgba(255,214,90,.35),rgba(255,214,90,.12));border:2px solid #c9993f}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @keyframes dustDrift{from{background-position:0 0,40px 70px,90px 20px}to{background-position:30px -190px,80px -120px,140px -250px}}
+  .dscene::after,.langscr::after{animation:dustDrift 26s linear infinite}
+  /* living hero: a very slow breathing zoom on the home scene */
+  @keyframes kenburns{from{transform:scale(1.04)}to{transform:scale(1.13) translateY(-1.5%)}}
+  .scene.photo>img:first-of-type{animation:kenburns 38s ease-in-out infinite alternate}
+  /* shelf covers rise in, one after another */
+  @keyframes shelfIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .covers li{animation:shelfIn .5s cubic-bezier(.2,.8,.3,1) both}
+  .covers li:nth-child(2){animation-delay:.05s}.covers li:nth-child(3){animation-delay:.1s}.covers li:nth-child(4){animation-delay:.15s}
+  .covers li:nth-child(5){animation-delay:.2s}.covers li:nth-child(6){animation-delay:.25s}.covers li:nth-child(7){animation-delay:.3s}
+  .covers li:nth-child(8){animation-delay:.35s}.covers li:nth-child(9){animation-delay:.4s}.covers li:nth-child(10){animation-delay:.45s}
+  .covers li:nth-child(11){animation-delay:.5s}.covers li:nth-child(12){animation-delay:.55s}.covers li:nth-child(n+13){animation-delay:.6s}
+  .cb{transition:transform .25s ease,box-shadow .25s ease}
+  .cb:not([disabled]):hover,.cb:not([disabled]):focus-visible{transform:translateY(-7px) rotate(-1.2deg)}
+  .book{transition:transform .18s ease}
+  .book:not([disabled]):hover{transform:translateY(-2px)}
+  /* chapter list and game cards glide in */
+  .chapters>*{animation:shelfIn .45s cubic-bezier(.2,.8,.3,1) both}
+  .chapters>*:nth-child(2){animation-delay:.05s}.chapters>*:nth-child(3){animation-delay:.1s}.chapters>*:nth-child(4){animation-delay:.15s}
+  .chapters>*:nth-child(5){animation-delay:.2s}.chapters>*:nth-child(6){animation-delay:.25s}.chapters>*:nth-child(n+7){animation-delay:.3s}
+  .gwrap>*{animation:shelfIn .45s cubic-bezier(.2,.8,.3,1) both}
+  .gwrap>*:nth-child(2){animation-delay:.05s}.gwrap>*:nth-child(3){animation-delay:.1s}.gwrap>*:nth-child(4){animation-delay:.15s}
+  .gwrap>*:nth-child(n+5){animation-delay:.2s}
+  /* en Punt: his bubble pops in, and he nods along */
+  @keyframes bubbleIn{from{opacity:0;transform:scale(.85) translateY(6px)}to{opacity:1;transform:none}}
+  .say .bubble{animation:bubbleIn .45s cubic-bezier(.2,1.35,.4,1) both;transform-origin:left center}
+  @keyframes puntNod{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg) translateY(-2px)}}
+  .say img.punt{animation:puntNod 3.4s ease-in-out infinite}
+  .done img.punt{animation:puntNod 3s ease-in-out infinite}
+  /* chapter illustration reveals itself as the chapter opens */
+  @keyframes chimgIn{from{opacity:0;transform:scale(.985) translateY(8px)}to{opacity:1;transform:none}}
+  .chimg{animation:chimgIn .6s ease both}
+  /* quiz: options settle in one by one, feedback blooms */
+  @keyframes optIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .opts .opt{animation:optIn .3s ease both}
+  .opts .opt:nth-child(2){animation-delay:.05s}.opts .opt:nth-child(3){animation-delay:.1s}
+  @keyframes fbIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+  .fb{animation:fbIn .32s cubic-bezier(.2,1.2,.4,1) both}
+  /* the earned seal pops with a golden glow */
+  @keyframes sealPop{0%{opacity:0;transform:scale(.5) rotate(-6deg)}60%{transform:scale(1.12) rotate(2deg)}100%{opacity:1;transform:none}}
+  @keyframes sealGlow{from{text-shadow:0 0 0 rgba(255,200,60,0)}to{text-shadow:0 0 14px rgba(255,200,60,.85)}}
+  .sealwin{animation:sealPop .7s cubic-bezier(.2,1.4,.4,1) both, sealGlow 1.6s ease-in-out .7s infinite alternate}
+  /* a slow sheen of light crosses the book cover header */
+  .cover{position:relative;overflow:hidden}
+  .cover::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);animation:sheen 7s ease-in-out infinite}
+  @keyframes sheen{0%,55%{left:-60%}85%,100%{left:115%}}
+  .cta{transition:transform .12s ease}
+  .cta:active{transform:scale(.97)}
+}
 </style>
 </head>
 <body data-style="a">
@@ -569,6 +644,9 @@ body.gm .score{color:#7a2e12;font-family:var(--display,serif)}
 <script src="books/nous6d-ca.js"></script>
 <script src="books/nous6d-es.js"></script>
 <script src="books/nous6d-en.js"></script>
+<script src="books/nous7-albums.js"></script>
+<script src="books/nous7-ca.js"></script>
+<script src="books/nous7-en.js"></script>
 <script>
 /* ---------- DATA: one object per book (in the real site, one JSON file each) ---------- */
 const BOOKS = [
@@ -676,7 +754,7 @@ const BOOKS = [
   }]
 },
 {
-  id:"en6-market", lang:"en", subject:"English", course:"6è", cover:"#5b4bc4", motif:"kite",
+  id:"en6-market", lang:"en", subject:"English", course:"6th", cover:"#5b4bc4", motif:"kite",
   title:"The Night Market on Kite Street",
   blurb:"Kite Street is quiet at night. But one Friday, Mia sees hundreds of small lights.",
   totalChapters:8,
@@ -741,9 +819,9 @@ const LOCKED = {subject:"Medi", title:"Pròximament", course:"6è", motif:"lock"
 
 /* ---------- interface text, in each book's language ---------- */
 const UI = {
-  ca:{chapter:"Capítol", back:"Enrere", min:"min de lectura", audio:"Àudio: aviat", size:"Lletra", hint:"Llisca per passar pàgina. Toca les paraules subratllades i veuràs què volen dir.", page:"Pàgina", prevp:"Pàgina anterior", nextp:"Pàgina següent", go:"Ja l'he llegit: anem a les preguntes", q:"Pregunta", of:"de", right:"Correcte!", wrong:"No és correcta.", again:"Aquesta pregunta tornarà a sortir d'aquí a unes quantes preguntes, amb les respostes en un altre ordre.", left:"Et queden # preguntes per omplir totes les ratlles.", failT:"Encara no has superat la lectura", failP:"No has omplert totes les ratlles. Torna a llegir el capítol amb calma i després fes les preguntes de nou.", reread:"Tornar a llegir el capítol", next:"Següent", doneT:"Capítol superat!", doneNext:"Has desbloquejat el capítol", doneEnd:"Has acabat el llibre i has obert el tresor!", treasureOpen:"Tresor obert!", goShort:"Anem a les preguntes", toHome:"Tornar a la biblioteca", first:"encertades a la primera", toBook:"Tornar al llibre", open:"Llegir", locked:"Bloquejat", soon:"En preparació", read:"Llegit", treasure:"Tresor del llibre", treasureP:"Acaba el llibre per obrir-lo i guanyar # gemmes.", resume:"Continua", pageOf:"pàgina", gems:"gemmes", treasureGot:"Tresor obert: has guanyat # gemmes!", gemsTotal:"En total tens # gemmes.", nextBook:"El teu següent llibre", nextBookP:"Del mateix curs i idioma, encara per llegir:", readNext:"Llegir aquest llibre", noNext:"Ja has llegit tots els llibres d'aquest curs i idioma. Prova un altre idioma o una altra planta!", smaller:"Lletra més petita", bigger:"Lletra més gran", teacher:"Fitxa del mestre", types:{literal:"Literal", vocab:"Vocabulari", infer:"Inferència"}},
-  es:{chapter:"Capítulo", back:"Atrás", min:"min de lectura", audio:"Audio: pronto", size:"Letra", hint:"Desliza para pasar página. Toca las palabras subrayadas y verás qué significan.", page:"Página", prevp:"Página anterior", nextp:"Página siguiente", go:"Ya lo he leído: vamos a las preguntas", q:"Pregunta", of:"de", right:"¡Correcto!", wrong:"No es correcta.", again:"Esta pregunta volverá a salir dentro de unas cuantas preguntas, con las respuestas en otro orden.", left:"Te quedan # preguntas para llenar todas las rayas.", failT:"Todavía no has superado la lectura", failP:"No has llenado todas las rayas. Vuelve a leer el capítulo con calma y después haz las preguntas otra vez.", reread:"Volver a leer el capítulo", next:"Siguiente", doneT:"¡Capítulo superado!", doneNext:"Has desbloqueado el capítulo", doneEnd:"¡Has terminado el libro y has abierto el tesoro!", treasureOpen:"¡Tesoro abierto!", goShort:"Vamos a las preguntas", toHome:"Volver a la biblioteca", first:"acertadas a la primera", toBook:"Volver al libro", open:"Leer", locked:"Bloqueado", soon:"En preparación", read:"Leído", treasure:"Tesoro del libro", treasureP:"Termina el libro para abrirlo y ganar # gemas.", resume:"Continúa", pageOf:"página", gems:"gemas", treasureGot:"¡Tesoro abierto: has ganado # gemas!", gemsTotal:"En total tienes # gemas.", nextBook:"Tu siguiente libro", nextBookP:"Del mismo curso e idioma, todavía por leer:", readNext:"Leer este libro", noNext:"Ya has leído todos los libros de este curso e idioma. ¡Prueba otro idioma u otra planta!", smaller:"Letra más pequeña", bigger:"Letra más grande", teacher:"Fitxa del mestre", types:{literal:"Literal", vocab:"Vocabulario", infer:"Inferencia"}},
-  en:{chapter:"Chapter", back:"Back", min:"min read", audio:"Audio: coming soon", size:"Text", hint:"Swipe to turn the page. Tap the underlined words to see what they mean.", page:"Page", prevp:"Previous page", nextp:"Next page", go:"I've read it: go to the questions", q:"Question", of:"of", right:"Correct!", wrong:"That's not correct.", again:"You will see this question again in a few questions, with the answers in a different order.", left:"You have # questions left to fill all the lines.", failT:"You haven't passed this reading yet", failP:"You didn't fill all the lines. Read the chapter again carefully and then answer the questions again.", reread:"Read the chapter again", next:"Next", doneT:"Chapter complete!", doneNext:"You have unlocked Chapter", doneEnd:"You finished the book and opened the treasure!", treasureOpen:"Treasure opened!", goShort:"Go to the questions", toHome:"Back to the library", first:"correct first time", toBook:"Back to the book", open:"Read", locked:"Locked", soon:"Coming soon", read:"Read", treasure:"Book treasure", treasureP:"Finish the book to open it and earn # gems.", resume:"Continue", pageOf:"page", gems:"gems", treasureGot:"Treasure opened: you earned # gems!", gemsTotal:"You have # gems in total.", nextBook:"Your next book", nextBookP:"Same year and language, still to read:", readNext:"Read this book", noNext:"You have read every book in this year and language. Try another language or another floor!", smaller:"Smaller text", bigger:"Bigger text", teacher:"Fitxa del mestre", types:{literal:"Literal", vocab:"Vocabulary", infer:"Inference"}}
+  ca:{chapter:"Capítol", back:"Enrere", min:"min de lectura", audio:"Àudio: aviat", size:"Lletra", hint:"Llisca per passar pàgina. Toca les paraules subratllades i veuràs què volen dir.", page:"Pàgina", prevp:"Pàgina anterior", nextp:"Pàgina següent", go:"Ja l'he llegit: anem a les preguntes", gate:"Passa per totes les pàgines i llegeix amb calma: després s'obriran les preguntes.", topar:"Torna al paràgraf on es diu", sealOr:"Segell d'or del capítol!", sealPlata:"Segell de plata del capítol", seal:"Segell del capítol", bonusG:"gemmes extres pels encerts a la primera", q:"Pregunta", of:"de", right:"Correcte!", wrong:"No és correcta.", again:"Aquesta pregunta tornarà a sortir d'aquí a unes quantes preguntes, amb les respostes en un altre ordre.", left:"Et queden # preguntes per omplir totes les ratlles.", failT:"Encara no has superat la lectura", failP:"No has omplert totes les ratlles. Torna a llegir el capítol amb calma i després fes les preguntes de nou.", reread:"Tornar a llegir el capítol", next:"Següent", doneT:"Capítol superat!", doneNext:"Has desbloquejat el capítol", doneEnd:"Has acabat el llibre i has obert el tresor!", treasureOpen:"Tresor obert!", goShort:"Anem a les preguntes", toHome:"Tornar a la biblioteca", first:"encertades a la primera", toBook:"Tornar al llibre", open:"Llegir", locked:"Bloquejat", soon:"En preparació", read:"Llegit", treasure:"Tresor del llibre", treasureP:"Acaba el llibre per obrir-lo i guanyar # gemmes.", resume:"Continua", pageOf:"pàgina", gems:"gemmes", treasureGot:"Tresor obert: has guanyat # gemmes!", gemsTotal:"En total tens # gemmes.", nextBook:"El teu següent llibre", nextBookP:"Del mateix curs i idioma, encara per llegir:", readNext:"Llegir aquest llibre", noNext:"Ja has llegit tots els llibres d'aquest curs i idioma. Prova un altre idioma o una altra planta!", smaller:"Lletra més petita", bigger:"Lletra més gran", teacher:"Fitxa del mestre", types:{literal:"Literal", vocab:"Vocabulari", infer:"Inferència"}},
+  es:{chapter:"Capítulo", back:"Atrás", min:"min de lectura", audio:"Audio: pronto", size:"Letra", hint:"Desliza para pasar página. Toca las palabras subrayadas y verás qué significan.", page:"Página", prevp:"Página anterior", nextp:"Página siguiente", go:"Ya lo he leído: vamos a las preguntas", gate:"Pasa por todas las páginas y lee con calma: después se abrirán las preguntas.", topar:"Vuelve al párrafo donde se dice", sealOr:"¡Sello de oro del capítulo!", sealPlata:"Sello de plata del capítulo", seal:"Sello del capítulo", bonusG:"gemas extra por los aciertos a la primera", q:"Pregunta", of:"de", right:"¡Correcto!", wrong:"No es correcta.", again:"Esta pregunta volverá a salir dentro de unas cuantas preguntas, con las respuestas en otro orden.", left:"Te quedan # preguntas para llenar todas las rayas.", failT:"Todavía no has superado la lectura", failP:"No has llenado todas las rayas. Vuelve a leer el capítulo con calma y después haz las preguntas otra vez.", reread:"Volver a leer el capítulo", next:"Siguiente", doneT:"¡Capítulo superado!", doneNext:"Has desbloqueado el capítulo", doneEnd:"¡Has terminado el libro y has abierto el tesoro!", treasureOpen:"¡Tesoro abierto!", goShort:"Vamos a las preguntas", toHome:"Volver a la biblioteca", first:"acertadas a la primera", toBook:"Volver al libro", open:"Leer", locked:"Bloqueado", soon:"En preparación", read:"Leído", treasure:"Tesoro del libro", treasureP:"Termina el libro para abrirlo y ganar # gemas.", resume:"Continúa", pageOf:"página", gems:"gemas", treasureGot:"¡Tesoro abierto: has ganado # gemas!", gemsTotal:"En total tienes # gemas.", nextBook:"Tu siguiente libro", nextBookP:"Del mismo curso e idioma, todavía por leer:", readNext:"Leer este libro", noNext:"Ya has leído todos los libros de este curso e idioma. ¡Prueba otro idioma u otra planta!", smaller:"Letra más pequeña", bigger:"Letra más grande", teacher:"Ficha del maestro", types:{literal:"Literal", vocab:"Vocabulario", infer:"Inferencia"}},
+  en:{chapter:"Chapter", back:"Back", min:"min read", audio:"Audio: coming soon", size:"Text", hint:"Swipe to turn the page. Tap the underlined words to see what they mean.", page:"Page", prevp:"Previous page", nextp:"Next page", go:"I've read it: go to the questions", gate:"Visit every page and read carefully: then the questions will open.", topar:"Back to the paragraph where it says so", sealOr:"Gold chapter seal!", sealPlata:"Silver chapter seal", seal:"Chapter seal", bonusG:"extra gems for first-try answers", q:"Question", of:"of", right:"Correct!", wrong:"That's not correct.", again:"You will see this question again in a few questions, with the answers in a different order.", left:"You have # questions left to fill all the lines.", failT:"You haven't passed this reading yet", failP:"You didn't fill all the lines. Read the chapter again carefully and then answer the questions again.", reread:"Read the chapter again", next:"Next", doneT:"Chapter complete!", doneNext:"You have unlocked Chapter", doneEnd:"You finished the book and opened the treasure!", treasureOpen:"Treasure opened!", goShort:"Go to the questions", toHome:"Back to the library", first:"correct first time", toBook:"Back to the book", open:"Read", locked:"Locked", soon:"Coming soon", read:"Read", treasure:"Book treasure", treasureP:"Finish the book to open it and earn # gems.", resume:"Continue", pageOf:"page", gems:"gems", treasureGot:"Treasure opened: you earned # gems!", gemsTotal:"You have # gems in total.", nextBook:"Your next book", nextBookP:"Same year and language, still to read:", readNext:"Read this book", noNext:"You have read every book in this year and language. Try another language or another floor!", smaller:"Smaller text", bigger:"Bigger text", teacher:"Teacher file", types:{literal:"Literal", vocab:"Vocabulary", infer:"Inference"}}
 };
 
 const MOTIF = {
@@ -822,12 +900,13 @@ const PKEY = "biblioteca-magica-lectors";
 let P = {active:null, list:[]};
 try { const p = JSON.parse(localStorage.getItem(PKEY)); if (p && Array.isArray(p.list)) P = p; } catch(e){}
 const keyFor = id => id === "p1" ? KEY : KEY + ":" + id;
-const freshSaved = () => ({style:"d", done:{}, miss:{literal:0, vocab:0, infer:0}, size:1, hit:{}, gs:{}, log:{}, pos:{}, treasure:{}, qmiss:{}});
+const freshSaved = () => ({style:"d", done:{}, miss:{literal:0, vocab:0, infer:0}, size:1, hit:{}, gs:{}, log:{}, pos:{}, treasure:{}, qmiss:{}, bonus:0, seals:{}, mywords:{}, voices:0});
 let saved = freshSaved();
 function loadSaved(){
   saved = freshSaved();
   if (P.active){ try { const s = JSON.parse(localStorage.getItem(keyFor(P.active))); if (s) Object.assign(saved, s); } catch(e){} }
   saved.style = "d"; saved.hit = saved.hit || {}; saved.gs = saved.gs || {}; saved.log = saved.log || {}; saved.pos = saved.pos || {}; saved.treasure = saved.treasure || {}; saved.qmiss = saved.qmiss || {};
+  saved.bonus = saved.bonus || 0; saved.seals = saved.seals || {}; saved.mywords = saved.mywords || {}; saved.voices = saved.voices || 0;
   document.documentElement.style.setProperty("--read-size", SIZES[saved.size] || "1.125rem"); document.documentElement.style.setProperty("--read-scale", [0.85, 1, 1.15, 1.3][saved.size] || 1);
 }
 function saveP(){ try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch(e){} }
@@ -857,6 +936,9 @@ function mergeCloud(c){
   saved.pos = saved.pos || {}; Object.keys(c.pos || {}).forEach(id => { const a = saved.pos[id], b = c.pos[id]; if (b && (!a || (b.t || 0) > (a.t || 0))) saved.pos[id] = b; });
   saved.treasure = saved.treasure || {}; Object.keys(c.treasure || {}).forEach(id => { saved.treasure[id] = Math.max(saved.treasure[id] || 0, c.treasure[id] || 0); });
   saved.qmiss = saved.qmiss || {}; Object.keys(c.qmiss || {}).forEach(k => { const a = saved.qmiss[k], b = c.qmiss[k]; if (b && (!a || (b.c || 0) > (a.c || 0))) saved.qmiss[k] = b; });
+  saved.bonus = Math.max(saved.bonus || 0, c.bonus || 0); saved.voices = Math.max(saved.voices || 0, c.voices || 0);
+  saved.seals = saved.seals || {}; Object.keys(c.seals || {}).forEach(id => { saved.seals[id] = saved.seals[id] || {}; Object.keys(c.seals[id] || {}).forEach(n => { const rk = {segell:1, plata:2, or:3}; if ((rk[c.seals[id][n]] || 0) > (rk[saved.seals[id][n]] || 0)) saved.seals[id][n] = c.seals[id][n]; }); });
+  saved.mywords = saved.mywords || {}; Object.keys(c.mywords || {}).forEach(k => { if (!saved.mywords[k]) saved.mywords[k] = c.mywords[k]; });
 }
 async function pullCloud(uid){ const d = await fbDb.collection("biblioteca").doc(uid).get(); if (d.exists) mergeCloud(d.data().data); }
 function pushCloud(){
@@ -886,8 +968,13 @@ async function cloudLogin(nm, pw, av){
     catch(e){
       const c = (e && e.code) || "";
       if (!/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return /too-many-requests/.test(c) ? "Massa intents. Torna-ho a provar d'aquí a una estona." : /network/.test(c) ? "No hi ha connexió." : "No s'ha pogut entrar. (" + (c || e.message) + ")";
+      /* No es crea cap compte si el correu no és a la llista de classe (roster).
+         Si la lectura del roster falla (p. ex. regles que la bloquegen sense sessió), es manté el comportament anterior. */
+      let mayCreate = true;
+      try { const r = await fbDb.collection("roster").doc(em).get(); mayCreate = r.exists; } catch(e3){ mayCreate = true; }
+      if (!mayCreate) continue;
       try { u = (await fbAuth.createUserWithEmailAndPassword(em, pw)).user; } catch(e2){ continue; }
-      try { await fbDb.collection("claims").doc(u.uid).set({email:em, pw, t:Date.now()}); } catch(e3){ try { await u.delete(); } catch(x){ try { await fbAuth.signOut(); } catch(y){} } continue; }
+      try { await fbDb.collection("claims").doc(u.uid).set({email:em, t:Date.now()}); } catch(e3){ try { await u.delete(); } catch(x){ try { await fbAuth.signOut(); } catch(y){} } continue; }
     }
     return finishCloud(u, em, av);
   }
@@ -965,6 +1052,7 @@ async function loadClass(){
     const x = prog[r.id.toLowerCase()] || {}, v = x.data || {};
     return {em:r.id, name:r.name || nameOf(r.id), pw:r.pw || "", max:+r.bibMax || +c.course || 1, created:r.created || null, classId:r.classId, teacher:r.teacher, started:!!x.email, x, v, s:statsOf(v)};
   }).sort((a, b) => a.name.localeCompare(b.name));
+  try { const fq = await fbDb.collection("finals").where("classId", "==", view.cls).where("status", "==", "pendent").get(); view.pendFinals = fq.docs.map(d => Object.assign({fid:d.id}, d.data())); } catch(e){ view.pendFinals = []; }
 }
 /* ---------- gestió d'alumnes: importar, fitxa, targetes, Excel ---------- */
 const okPw = x => /^[a-z0-9ñç]{6,30}$/.test(x);
@@ -989,7 +1077,7 @@ function statsOf(v){
   const ago = last ? Math.round((new Date(dayKey()) - new Date(last)) / 864e5) : null;
   const t14 = typeRates(L, 14), NM = {literal:"literal", vocab:"vocabulari", infer:"inferència"}; let weak = "", wr = 101;
   Object.keys(t14).forEach(k => { const n = t14[k][0] + t14[k][1]; if (n >= 4 && 100 * t14[k][0] / n < wr){ wr = 100 * t14[k][0] / n; weak = NM[k]; } });
-  return {L, hit, miss, caps, books, m7:sumMin(7), m30:sumMin(30), ago, last, weak:wr < 70 ? weak : "", streak:streakOf(L), acc:pct(hit, miss)};
+  return {L, hit, miss, caps, books, m7:sumMin(7), m30:sumMin(30), ago, last, weak:wr < 70 ? weak : "", streak:streakOf(L), acc:pct(hit, miss), sealsOr:sealsOr(v), mywordsN:Object.keys(v.mywords || {}).length, voices:v.voices || 0};
 }
 async function loadNotes(em, teacher){
   view.notes = null;
@@ -1117,8 +1205,8 @@ function printCards(list, title){
   w.document.close();
 }
 function exportCsv(){
-  const c = (view.classes || []).find(x => x.id === view.cls) || {}, head = ["Alumne", "Usuari", "Contrasenya", "Llibres acabats", "Capítols", "Minuts 7 dies", "Minuts 30 dies", "% encerts", "% literal", "% vocabulari", "% inferència", "Ratxa (dies)", "Darrera connexió", "Llibres oberts fins a"];
-  const rows = (view.rows || []).map(r => { const s = r.s, h = r.v.hit || {}, m = r.v.miss || {}; return [r.name, r.em.split("@")[0], r.pw, s.books, s.caps, s.m7, s.m30, s.acc == null ? "" : s.acc, pct(h.literal || 0, m.literal || 0) ?? "", pct(h.vocab || 0, m.vocab || 0) ?? "", pct(h.infer || 0, m.infer || 0) ?? "", s.streak, s.last, GRADES[(r.max || 1) - 1][1]]; });
+  const c = (view.classes || []).find(x => x.id === view.cls) || {}, head = ["Alumne", "Usuari", "Llibres acabats", "Capítols", "Minuts 7 dies", "Minuts 30 dies", "% encerts", "% literal", "% vocabulari", "% inferència", "Segells d'or", "Paraules màgiques", "Narracions de veu", "Ratxa (dies)", "Darrera connexió", "Llibres oberts fins a"];
+  const rows = (view.rows || []).map(r => { const s = r.s, h = r.v.hit || {}, m = r.v.miss || {}; return [r.name, r.em.split("@")[0], s.books, s.caps, s.m7, s.m30, s.acc == null ? "" : s.acc, pct(h.literal || 0, m.literal || 0) ?? "", pct(h.vocab || 0, m.vocab || 0) ?? "", pct(h.infer || 0, m.infer || 0) ?? "", s.sealsOr || 0, s.mywordsN || 0, s.voices || 0, s.streak, s.last, GRADES[(r.max || 1) - 1][1]]; });
   const csv = "﻿" + [head, ...rows].map(r => r.map(v => { v = String(v == null ? "" : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(";")).join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"})); a.download = "biblioteca-" + String(c.name || "classe").replace(/[^\w-]+/g, "_") + "-" + dayKey() + ".csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
@@ -1134,6 +1222,7 @@ function adminView(){
     <details class="addst"><summary>➕ Nova classe</summary><div class="ncls"><input id="ncname" class="pname" placeholder="Nom (p. ex. 3r B)" maxlength="40"><select id="nccourse" class="clsel">${GRADES.map(g => `<option value="${g[0]}">${g[1]} de Primària</option>`).join("")}</select><button type="button" class="cta" data-act="ncls">Crear la classe</button></div></details>
     ${!cl.length ? "" : !rows ? `<p class="muted">Carregant…</p>` : !rows.length ? `<p class="muted">Encara no hi ha alumnes en aquesta classe.</p>` : `<p class="muted small">${rows.length} alumnes · toca'n un per veure la seva fitxa</p>` + rows.map(r => `<button type="button" class="scard sbtn" data-act="alu" data-id="${esc(r.em)}"><div class="sh"><div><b>${esc(r.name)}</b><small>${r.started ? "llegint fins a " + GRADES[(r.max || 1) - 1][1] : "encara no ha entrat · clau " + esc(r.pw)}</small></div><div class="ss ${r.s.ago == null || r.s.ago > 7 ? "late" : ""}">${!r.started ? "—" : r.s.ago === 0 ? "avui" : r.s.ago == null ? "sense activitat" : "fa " + r.s.ago + " d"} ›</div></div>
       <div class="sg"><span><b>${r.s.books}</b> llibres · ${r.s.caps} cap.</span><span><b>${r.s.m7}</b> min/setm.</span><span><b>${r.s.acc == null ? "–" : r.s.acc + "%"}</b> encerts</span>${r.s.weak ? `<span class="late">reforçar: ${esc(r.s.weak)}</span>` : ""}</div></button>`).join("")}`}
+    ${(view.pendFinals || []).length ? `<h3 class="pq">✍️ Finals per aprovar (${view.pendFinals.length})</h3>` + view.pendFinals.map(f => `<div class="ffin"><b>${esc(f.title)}</b> · ${esc(f.name || "")} · <i>${esc(f.bookTitle || "")}</i><p>${esc(f.text)}</p><button type="button" class="tbtn" data-act="fapprove" data-fid="${f.fid}">✅ Aprova i publica</button> <button type="button" class="tbtn red" data-act="freject" data-fid="${f.fid}">🗑️ Rebutja</button></div>`).join("") : ""}
     <button type="button" class="plink" data-act="profile">← Enrere</button>
   </div>`;
 }
@@ -1208,6 +1297,7 @@ function typeRates(log, days){ const t = {literal:[0, 0], vocab:[0, 0], infer:[0
 function gsRec(g, ok){ const a = (saved.gs[g] = saved.gs[g] || []); a.push(ok ? 1 : 0); if (a.length > 20) a.shift(); }
 function lvl(g){ const a = saved.gs[g] || []; if (a.length < 8) return 0; const r = a.reduce((x, y) => x + y, 0) / a.length; return r < .55 ? -1 : r >= .9 ? 1 : 0; }
 let view = {name:"home"};
+let readTick = null;
 const SIZES = ["1rem","1.125rem","1.3rem","1.5rem"];
 loadSaved();
 
@@ -1220,7 +1310,8 @@ function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ cons
    Everything lives in the same per-reader `saved` object as the rest of the
    progress, so it is kept in localStorage and synced to the cloud copy too. */
 const TREASURE_GEMS = 10;
-const gemsTotal = () => Object.values(saved.treasure || {}).reduce((a, n) => a + (n || 0), 0);
+const gemsTotal = () => Object.values(saved.treasure || {}).reduce((a, n) => a + (n || 0), 0) + (saved.bonus || 0);
+const sealsOr = v => Object.values((v || {}).seals || {}).reduce((a, o) => a + Object.values(o || {}).filter(x => x === "or").length, 0);
 const bookFinished = b => (saved.done[b.id] || []).length >= b.totalChapters;
 /* Award the treasure once per finished book. Books finished before gems
    existed are credited the first time this runs for them, so the announced
@@ -1246,7 +1337,7 @@ function rememberPos(){
   const pages = Math.max(1, view.pages || 1), pg = Math.max(0, Math.min(pages - 1, view.p || 0));
   const f = pages > 1 ? pg / (pages - 1) : 0, old = (saved.pos || {})[view.id];
   if (old && old.n === view.n && old.p === pg && Math.abs((old.f || 0) - f) < .001) return;
-  saved.pos = saved.pos || {}; saved.pos[view.id] = {n:view.n, p:pg, f, t:Date.now()}; save();
+  saved.pos = saved.pos || {}; saved.pos[view.id] = {n:view.n, p:pg, f, t:Date.now(), seen:(view.seen || []).map(x => x ? 1 : 0)}; save();
 }
 function clearPos(id, n){ if (saved.pos && saved.pos[id] && (n == null || saved.pos[id].n === n)){ delete saved.pos[id]; save(); } }
 /* A failed question comes back after at least three other questions when
@@ -1310,6 +1401,7 @@ function carnetView(){
     <div class="chead"><img class="avi" src="img/av-${c.av}.jpg" alt=""><div><h2>${esc(c.name)}</h2><p class="muted">Carnet de lector</p></div></div>
     <div class="tiles"><div><b>${streakOf(L)}</b><span>dies seguits</span></div><div><b>${tot}</b><span>min. setmana</span></div><div><b>${caps}</b><span>caps. nous</span></div><div><b>${done.length}</b><span>llibres fets</span></div></div>
     <p class="gems">💎 ${gemsTotal()} gemmes dels tresors</p>
+    <p class="muted">${sealsOr(saved)} segells d'or · ${saved.voices || 0} narracions amb la teva veu · ${Object.keys(saved.mywords || {}).length} paraules màgiques</p>
     <h3 class="pq">Minuts cada dia</h3>${bars(mins, w.map(x => DIES[x.d.getDay()]))}
     <p class="muted" style="margin:6px 0 0">${rd} min. llegint · ${tot - rd} min. fent activitats</p>
     <h3 class="pq">Com et van les preguntes (14 dies)</h3>
@@ -1351,6 +1443,7 @@ function coursesView(){
     <button type="button" class="back arrow onimg" data-act="cover" aria-label="Enrere"><svg viewBox="0 0 84 60" aria-hidden="true"><path d="M6 30 L32 6 V21 H78 V39 H32 V54 Z"/></svg></button>
     ${chipHTML()}${curP() ? `<button type="button" class="pchip pc2" data-act="carnet" aria-label="El meu carnet"><span>📒 El meu carnet</span></button>` : ""}<button type="button" class="sidebtn l" data-act="dictH" aria-label="Diccionari"><span>📖</span><small>Diccionari</small></button>
     <button type="button" class="sidebtn r" data-act="gamesH" aria-label="Jocs"><span>🧩</span><small>Jocs</small></button>
+    <button type="button" class="sidebtn m" data-act="map" aria-label="Mapa de la biblioteca"><span>🗺️</span><small>Mapa</small></button>
   </div>`;
 }
 const ROOMS = {1:"img/room-1.jpg", 2:"img/room-2.jpg", 6:"img/room-6.jpg"};
@@ -1364,18 +1457,23 @@ function shelves(g, list){
   const rows = LANGS.map(([l, n]) => [l, n, list.filter(b => b.lang === l)]).filter(r => r[2].length);
   return `<div class="shelves" style="--n:${rows.length}">${rows.map(([l, n, bs]) => `<div class="srow" data-l="${l}"><ul class="onshelf multi" data-g="${g}" aria-label="${n}" tabindex="0">${bs.map((b, i) => spine(b, i)).join("")}</ul><div class="plank"><b>${n}</b><i>${bs.length} llibres${bs.length > 3 ? " · llisca ›››" : ""}</i></div></div>`).join("")}</div>`;
 }
+function puntSay(txt){ return `<div class="say below"><img class="punt" src="img/punt.png" alt=""><div class="bubble">${txt}</div></div>`; }
 function shelfView(g){
   const list = BOOKS.filter(b => gradeOf(b) === g), m = saved.miss, label = GRADES.find(x => x[0] === g)[1];
+  const roomFilter = g === 3 ? ' style="filter:hue-rotate(16deg) saturate(1.06)"' : g === 4 ? ' style="filter:hue-rotate(-14deg) brightness(1.04)"' : g === 5 ? ' style="filter:sepia(.28) hue-rotate(6deg)"' : "";
+  const startedB = list.find(b => (saved.done[b.id] || []).length && (saved.done[b.id] || []).length < b.totalChapters);
+  const puntLine = rfPool(g).length ? "Sóc en Punt! Practica el reforç i les preguntes que et costen et costaran menys." : startedB ? `Tens «${esc(startedB.title)}» començat: acaba'l i obre el seu tresor!` : "Tria un llibre de la prestatgeria i comença l'aventura!";
   return `
   <h1 class="vh">Llibres de ${label}</h1>
   <div class="fill" style="--r:${9/16}">
   <button type="button" class="back arrow onimg" data-act="courses" aria-label="Enrere"><svg viewBox="0 0 84 60" aria-hidden="true"><path d="M6 30 L32 6 V21 H78 V39 H32 V54 Z"/></svg></button>
   <button type="button" class="tojoc l" data-act="dictH" data-g="${g}" aria-label="Diccionari">📖</button><button type="button" class="tojoc" data-act="gamesH" data-g="${g}" aria-label="Jocs">🎮</button>
   <div class="scene room">
-    <img src="${ROOMS[g] || ROOMS[1]}" alt="La sala de lectura de ${label}, amb un prestatge llarg.">
+    <img src="${ROOMS[g] || ROOMS[1]}"${roomFilter} alt="La sala de lectura de ${label}, amb un prestatge llarg.">
     ${shelves(g, list)}
   </div>
   </div>
+  ${puntSay(puntLine)}
   ${(() => { const L = lvl(g); if (L < 0 && g > 1 && BOOKS.some(b => gradeOf(b) === g - 1)) return `<div class="below rf"><button type="button" class="cta" data-act="shelf" data-g="${g - 1}">Per escalfar motors 🔥</button></div>`; if (L > 0 && BOOKS.some(b => gradeOf(b) === g + 1)) return `<div class="below rf"><button type="button" class="cta" data-act="shelf" data-g="${g + 1}">Un repte per a tu ⭐</button></div>`; return ""; })()}
   ${rfPool(g).length ? `<div class="below rf"><button type="button" class="cta" data-act="rf" data-g="${g}">Reforç: practica el que et costa</button></div>` : ""}
   ${isAdm() ? `<details class="below"><summary>Per al mestre: errors per tipus en aquest dispositiu</summary>
@@ -1417,7 +1515,10 @@ function bookView(b){
     </div>
   </div>
   </div>
-  ${b.album ? "" : `<div class="below"><p class="blurb" lang="${b.lang}">${esc(b.blurb)}</p>
+  ${b.album ? "" : `<div class="below">${puntSay(doneN >= b.totalChapters ? "Has obert el tresor d'aquest llibre! Ara pots escriure el teu propi final i llegir els de la classe." : resumeCh ? `Continues pel capítol ${next.n}. En Punt t'hi espera!` : `El capítol ${next.n} t'espera. Llegeix amb calma: les preguntes surten del que has llegit.`)}
+  <p class="blurb" lang="${b.lang}">${esc(b.blurb)}</p>
+  <button type="button" class="cta" data-act="veu" data-id="${b.id}" data-n="${next.n}">🎙️ Posa-hi la veu: grava't llegint</button>
+  ${doneN >= b.totalChapters ? `<button type="button" class="cta" data-act="wfinal" data-id="${b.id}">✍️ Escriu el teu final</button><button type="button" class="cta" data-act="finals" data-id="${b.id}">📚 Finals de la classe</button>` : ""}
   <ul class="chapters" lang="${b.lang}">${rows}
     <li><div class="chapter" style="opacity:.75">${MOTIF.lock.replace('class="motif"','class="motif" style="width:28px;height:28px;flex:none"')}<span class="grow"><b>${t.treasure}</b><br><span class="small muted">${doneN >= b.totalChapters ? `${t.treasureOpen} 💎 ${(saved.treasure || {})[b.id] || TREASURE_GEMS} ${t.gems}` : t.treasureP.replace("#", TREASURE_GEMS)}</span></span></div></li>
   </ul></div>`}`;
@@ -1432,7 +1533,7 @@ function textHtml(ch){
       if (at > -1){ paras[p] = paras[p].slice(0, at) + `<button type="button" class="vw" data-act="word" data-i="${i}">${w}</button>` + paras[p].slice(at + w.length); break; }
     }
   });
-  return paras.map(p => `<p>${p}</p>`).join("");
+  return paras.map((p, i) => `<p data-pi="${i}">${p}</p>`).join("");
 }
 
 function sizeBtns(t){
@@ -1446,6 +1547,7 @@ function readView(b, ch){
   <article class="page reader album" data-g="${gradeOf(b)}" lang="${b.lang}">
     <div id="pager" class="apager"><img id="aimg" class="aimg" alt=""><p id="atext" class="atext"></p></div>
     <p class="lmsg" id="lmsg" hidden role="status"></p>
+    <p class="hint" id="gatehint" hidden></p>
     <div class="anav"><button type="button" data-act="prevp" id="aprev" aria-label="${t.prevp}">‹</button><span class="pnum" id="pnum"></span><button type="button" data-act="nextp" id="anext" aria-label="${t.nextp}">›</button></div>
     <button type="button" class="cta" data-act="quiz" id="toquiz" hidden>${t.goShort}</button>
   </article>`;
@@ -1454,12 +1556,13 @@ function readView(b, ch){
   <button type="button" class="back arrow" data-act="book" data-id="${b.id}" aria-label="${t.back}"><svg viewBox="0 0 84 60" aria-hidden="true"><path d="M6 30 L32 6 V21 H78 V39 H32 V54 Z"/></svg></button>
   <article class="page reader" lang="${b.lang}">
     <div class="pager" id="pager"><div class="flow" id="flow">
-      ${ch.image ? `<img class="chimg" src="${ch.image}" alt="${esc(ch.imageAlt)}" onload="layoutPager()">` : ""}
+      ${ch.image ? `<img class="chimg" src="${ch.image}" alt="${esc(ch.imageAlt)}" onload="layoutPager()" onerror="this.style.display='none'">` : ""}
       <h2>${esc(ch.title)}</h2>
       <div class="text">${textHtml(ch)}</div>
     </div></div>
     <div class="tip" id="tip" hidden role="status"></div>
     <p class="lmsg" id="lmsg" hidden role="status"></p>
+    <p class="hint" id="gatehint" hidden></p>
     <div class="pnav"><button type="button" data-act="prevp" id="cprev" aria-label="${t.prevp}">‹</button><span class="pnum" id="pnum" aria-live="polite"></span><button type="button" class="pnextbtn" data-act="nextp" id="cnext" aria-label="${t.nextp}">${t.next} ›</button></div>
     <button type="button" class="cta" data-act="quiz" id="toquiz" hidden>${t.go}</button>
   </article>`;
@@ -1481,8 +1584,25 @@ function layoutPager(){
   view.p = Math.min(view.p || 0, view.pages - 1);
   showPage();
 }
+/* Segell de lectura: les preguntes només s'obren després de passar per
+   totes les pàgines i d'una estona mínima de lectura (als àlbums, només pàgines). */
+function gateOk(b, npages){
+  if (!b || !npages) return false;
+  const seen = (view.seen || []).filter(Boolean).length;
+  if (seen < npages) return false;
+  if (b.album) return true;
+  const ch = b.chapters.find(c => c.n === view.n);
+  const need = Math.min(90, ((ch && ch.minutes) || 3) * 20);
+  return (Date.now() - (view.readT0 || Date.now())) / 1000 >= need;
+}
+function gateHint(b){
+  const h = document.getElementById("gatehint"); if (!h || !b) return;
+  const ok = gateOk(b, view.pages || 0);
+  h.hidden = ok; if (!ok) h.textContent = UI[b.lang].gate;
+}
 function showPage(){
   const album = book(view.id).chapters.find(c => c.n === view.n).pages;
+  view.seen = view.seen || []; view.seen[view.p] = true;
   if (album){
     const pg = album[view.p], tt = UI[book(view.id).lang], im = document.getElementById("aimg");
     const bk = book(view.id);
@@ -1490,7 +1610,8 @@ function showPage(){
     im.src = pg.img; im.alt = pg.alt;
     document.getElementById("atext").textContent = pg.t;
     document.getElementById("pnum").textContent = `${view.p + 1} ${tt.of} ${album.length}`;
-    document.getElementById("toquiz").hidden = view.p !== album.length - 1;
+    document.getElementById("toquiz").hidden = !(view.p === album.length - 1 && gateOk(bk, album.length));
+    gateHint(bk);
     document.getElementById("aprev").disabled = view.p === 0;
     document.getElementById("anext").disabled = view.p === album.length - 1;
     const pgr = document.getElementById("pager"), dir = view.dir || 0; view.dir = 0;
@@ -1507,7 +1628,8 @@ function showPage(){
   const cp = document.getElementById("cprev"), cn = document.getElementById("cnext");
   if (cp) cp.disabled = view.p === 0;
   if (cn) cn.disabled = last;
-  document.getElementById("toquiz").hidden = !last;
+  document.getElementById("toquiz").hidden = !(last && gateOk(book(view.id), view.pages));
+  gateHint(book(view.id));
   hideTip();
   rememberPos();
 }
@@ -1521,7 +1643,8 @@ function hideTip(){ const tip = document.getElementById("tip"); if (tip) tip.hid
 function showTip(i, el){
   const v = book(view.id).chapters.find(c => c.n === view.n).vocab[i];
   const tip = document.getElementById("tip"), art = tip.parentElement.getBoundingClientRect(), r = el.getBoundingClientRect();
-  tip.innerHTML = `<b>${esc(v.w)}</b>${esc(v.def)}`;
+  const mk = book(view.id).lang + "|" + v.w.toLowerCase();
+  tip.innerHTML = `<b>${esc(v.w)}</b>${esc(v.def)}<br>${(saved.mywords || {})[mk] ? `<span class="small">⭐ Ja és a les teves paraules màgiques</span>` : `<button type="button" class="tipbtn" data-act="saveword" data-i="${i}">⭐ Desa-la a les meves paraules màgiques</button>`}`;
   tip.hidden = false; tip.classList.remove("below");
   const tw = tip.offsetWidth, mid = r.left + r.width / 2 - art.left;
   const left = Math.max(8, Math.min(art.width - tw - 8, mid - tw / 2));
@@ -1566,7 +1689,7 @@ function quizView(b, ch){
   let fb = "";
   if (z.answered){
     const o = q.options[z.answered.i];
-    fb = `<div class="fb ${o.ok ? "" : "bad"}" role="status"><strong>${o.ok ? t.right : t.wrong}</strong>${esc(o.why)}${o.ok ? "" : `<span class="again">${t.again} ${t.left.replace("#", z.max - z.shown)}</span>`}</div><button type="button" class="cta" data-act="next">${t.next}</button>`;
+    fb = `<div class="fb ${o.ok ? "" : "bad"}" role="status"><strong>${o.ok ? t.right : t.wrong}</strong>${esc(o.why)}${o.ok ? "" : `<span class="again">${t.again} ${t.left.replace("#", z.max - z.shown)}</span>`}</div>${o.ok ? "" : `<button type="button" class="plink" data-act="topar">${q.p != null ? t.topar : t.reread}</button>`}<button type="button" class="cta" data-act="next">${t.next}</button>`;
   }
   return `
   <button type="button" class="back${b.album ? " arrow" : ""}" data-act="read" data-id="${b.id}" data-n="${ch.n}"${b.album ? ` aria-label="${t.back}"` : ""}>←${b.album ? "" : ` ${t.chapter} ${ch.n}`}</button>
@@ -1585,15 +1708,19 @@ function quizView(b, ch){
 function doneView(b, ch){
   const t = UI[b.lang], z = view.quiz, end = ch.n >= b.totalChapters;
   const nb = end ? nextBookFor(b) : null;
+  const sl = (saved.seals[b.id] || {})[ch.n], bx = (saved.bonus || 0) - (z.bonus0 || 0);
   return `
   <section class="page done" lang="${b.lang}">
     ${saved.style === "d" ? '<img class="punt" src="img/punt.png" alt="">' : GUIDE}
     <h2>${t.doneT}</h2>
     <p class="score">${z.first} / ${ch.questions.length}</p>
     <p>${t.first}</p>
+    ${sl ? `<p class="sealwin">${sl === "or" ? "🏅 " + t.sealOr : sl === "plata" ? "🥈 " + t.sealPlata : "📜 " + t.seal}</p>` : ""}
+    ${bx > 0 ? `<p>💎 +${bx} ${t.bonusG}</p>` : ""}
     <p>${end ? t.doneEnd : `${t.doneNext} ${ch.n + 1}.`}</p>
     ${end ? `<p class="gems">💎 ${t.treasureGot.replace("#", (saved.treasure || {})[b.id] || TREASURE_GEMS)}</p><p>${t.gemsTotal.replace("#", gemsTotal())}</p>` : ""}
     ${end ? (nb ? `<div class="nextbook"><p><b>${t.nextBook}</b></p><p>${t.nextBookP}</p><p><b>${esc(nb.title)}</b></p><button type="button" class="cta" data-act="book" data-id="${nb.id}">${t.readNext}</button></div>` : `<div class="nextbook"><p>${t.noNext}</p></div>`) : ""}
+    ${end ? `<button type="button" class="cta" data-act="wfinal" data-id="${b.id}">✍️ Escriu el teu final</button><button type="button" class="cta" data-act="finals" data-id="${b.id}">📚 Finals de la classe</button>` : ""}
     <button type="button" class="cta" data-act="book" data-id="${b.id}">${t.toBook}</button>
   </section>`;
 }
@@ -1806,7 +1933,7 @@ const LCH = [["all", "Tots"], ...LANGS.map(([l, n]) => [l, n])];
 function dictView(g, l){
   SEL.g = g; SEL.l = l;
   const pool = wordPool(g, l), U = uiL(l), age = ageL(l, g), lname = l === "all" ? "Tots els idiomes" : (LANGS.find(x => x[0] === l) || [, l])[1];
-  const items = pool.map(x => ({w:WN(x.v.w), def:x.v.def, lang:x.b.lang, age:!!x.b.age, got:!!(x.ch && isDone(x.b.id, x.ch.n))}));
+  const items = pool.map(x => ({w:WN(x.v.w), def:x.v.def, lang:x.b.lang, age:!!x.b.age, got:!!(x.ch && isDone(x.b.id, x.ch.n)), mine:!!((saved.mywords || {})[x.b.lang + "|" + WN(x.v.w).toLowerCase()])}));
   const L = w => { const c = w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase()[0] || "#"; return /[A-Z]/.test(c) ? c : "#"; };
   const seenD = new Map();
   items.forEach(it => {
@@ -1817,18 +1944,20 @@ function dictView(g, l){
     old.age = old.age || it.age; old.got = old.got || it.got;
     if (it.def.length > old.def.length) old.def = it.def;
   });
-  const uniq = Array.from(seenD.values());
+  let uniq = Array.from(seenD.values());
+  uniq.forEach(it => { it.mine = !!((saved.mywords || {})[it.lang + "|" + it.w.toLowerCase()]); });
+  if (view.mw) uniq = uniq.filter(it => it.mine);
   uniq.sort((a, b) => a.w.localeCompare(b.w, "ca"));
   const by = {}; uniq.forEach(it => (by[L(it.w)] = by[L(it.w)] || []).push(it));
   const letters = Object.keys(by).sort();
   const tag = it => l === "all" ? `<span class="dtag ${it.lang}">${it.lang.toUpperCase()}</span>` : "";
-  const body = letters.map(c => `<section class="dsec" id="dL-${c}" data-c="${c}"><div class="dcap">${c}</div>${by[c].map(it => `<p class="dent" lang="${it.lang}"><span class="dw">${esc(it.w)}</span>${tag(it)}${it.age ? `<i class="dstar" title="Paraula bàsica d'aquesta edat">★</i>` : ""}${it.got ? `<span class="dgot">✓</span>` : ""} <span class="dsep">—</span> <span class="dd">${esc(it.def)}</span></p>`).join("")}</section>`).join("");
+  const body = letters.map(c => `<section class="dsec" id="dL-${c}" data-c="${c}"><div class="dcap">${c}</div>${by[c].map(it => `<p class="dent" lang="${it.lang}"><span class="dw">${esc(it.w)}</span>${tag(it)}${it.age ? `<i class="dstar" title="Paraula bàsica d'aquesta edat">★</i>` : ""}${it.mine ? `<span class="dgot" title="Paraula màgica teva">⭐</span>` : ""}${it.got ? `<span class="dgot">✓</span>` : ""} <span class="dsep">—</span> <span class="dd">${esc(it.def)}</span></p>`).join("")}</section>`).join("");
   const strip = letters.map(c => `<button type="button" class="dl" data-act="dgo" data-c="${c}">${c}</button>`).join("");
   return `
   <div class="fill contain" style="--r:${572/1024}">
     <div class="scene dicscene">
       <img src="img/dic-fons2.jpg" alt="">
-      <div class="dscroll" tabindex="0">${body || '<p class="dd">${UIX[U].empty}</p>'}<p class="dleg"><i class="dstar">★</i> ${UIX[U].legend(age)} &nbsp; <span class="dgot">✓</span> ${UIX[U].read}</p></div>
+      <div class="dscroll" tabindex="0"><button type="button" class="chip${view.mw ? " on" : ""}" data-act="dictmw">⭐ Les meves paraules màgiques (${Object.keys(saved.mywords || {}).length})</button>${body || '<p class="dd">${UIX[U].empty}</p>'}<p class="dleg"><i class="dstar">★</i> ${UIX[U].legend(age)} &nbsp; <span class="dgot">✓</span> ${UIX[U].read}</p></div>
       <div class="dstrip" role="group" aria-label="Lletres">${strip}</div>
       <div class="dinfo">${age} · ${lname} · ${uniq.length} ${UIX[U].words}</div>
     </div>
@@ -1842,7 +1971,8 @@ function dictAfter(){
 }
 function startWords(g){
   const pool = wordPool(g), items = [];
-  const cand = shuffle(pool).filter(x => pool.filter(y => y.b.lang === x.b.lang && WN(y.v.w).toLowerCase() !== WN(x.v.w).toLowerCase()).length >= 2);
+  const isMine = x => !!((saved.mywords || {})[x.b.lang + "|" + WN(x.v.w).toLowerCase()]);
+  const cand = shuffle(pool).filter(x => pool.filter(y => y.b.lang === x.b.lang && WN(y.v.w).toLowerCase() !== WN(x.v.w).toLowerCase()).length >= 2).sort((a, b) => (isMine(b) ? 1 : 0) - (isMine(a) ? 1 : 0));
   const seenW = {};
   for (const x of cand){ const k = x.b.lang + WN(x.v.w).toLowerCase(); if (seenW[k]) continue; seenW[k] = 1;
     const others = shuffle(pool.filter(y => y.b.lang === x.b.lang && WN(y.v.w).toLowerCase() !== WN(x.v.w).toLowerCase())).filter((y, i, a) => a.findIndex(z => WN(z.v.w).toLowerCase() === WN(y.v.w).toLowerCase()) === i).slice(0, 2);
@@ -2190,12 +2320,15 @@ function render(){
   stopTalk();
   closeSheet();
   const b = view.id && book(view.id), ch = b && view.n && b.chapters.find(c => c.n === view.n);
-  app.innerHTML = view.name === "carnet" ? carnetView() : view.name === "admin" ? adminView() : view.name === "import" ? importView() : view.name === "alumne" ? alumneView() : view.name === "login" ? loginView() : view.name === "profile" ? profileView() : view.name === "pick" ? pickView(view.mode) : view.name === "lang" ? langView(view.mode, view.g) : view.name === "gdone" ? gdoneView() : view.name === "build" ? buildView() : view.name === "tf" ? tfView() : view.name === "games" ? gamesView(view.g, view.l || "all") : view.name === "pairs" ? pairsView() : view.name === "pdone" ? pairsDoneView() : view.name === "order" ? orderView() : view.name === "odone" ? orderDoneView() : view.name === "words" ? wordsView() : view.name === "wdone" ? wDoneView() : view.name === "dict" ? dictView(view.g, view.l || "all") : view.name === "reinforce" ? rfView() : view.name === "rfdone" ? rfDoneView() : view.name === "home" ? home() : view.name === "courses" ? coursesView() : view.name === "shelf" ? shelfView(view.g) : view.name === "book" ? bookView(b) : view.name === "read" ? readView(b, ch) : view.name === "quiz" ? quizView(b, ch) : view.name === "qfail" ? qfailView(b, ch) : doneView(b, ch);
+  app.innerHTML = view.name === "map" ? mapView() : view.name === "wfinal" ? wfinalView(b) : view.name === "finals" ? finalsView(b) : view.name === "veu" ? veuView(b, ch) : view.name === "carnet" ? carnetView() : view.name === "admin" ? adminView() : view.name === "import" ? importView() : view.name === "alumne" ? alumneView() : view.name === "login" ? loginView() : view.name === "profile" ? profileView() : view.name === "pick" ? pickView(view.mode) : view.name === "lang" ? langView(view.mode, view.g) : view.name === "gdone" ? gdoneView() : view.name === "build" ? buildView() : view.name === "tf" ? tfView() : view.name === "games" ? gamesView(view.g, view.l || "all") : view.name === "pairs" ? pairsView() : view.name === "pdone" ? pairsDoneView() : view.name === "order" ? orderView() : view.name === "odone" ? orderDoneView() : view.name === "words" ? wordsView() : view.name === "wdone" ? wDoneView() : view.name === "dict" ? dictView(view.g, view.l || "all") : view.name === "reinforce" ? rfView() : view.name === "rfdone" ? rfDoneView() : view.name === "home" ? home() : view.name === "courses" ? coursesView() : view.name === "shelf" ? shelfView(view.g) : view.name === "book" ? bookView(b) : view.name === "read" ? readView(b, ch) : view.name === "quiz" ? quizView(b, ch) : view.name === "qfail" ? qfailView(b, ch) : doneView(b, ch);
   document.documentElement.lang = b ? b.lang : "ca";
   document.body.classList.toggle("full", ["home","courses","shelf","book"].includes(view.name));
   document.body.classList.toggle("alb", view.name === "read" && !!(ch && ch.pages));
-  if (view.name === "read" && ch.pages){ view.pages = ch.pages.length; view.p = Math.min(view.p || 0, view.pages - 1); showPage(); }
-  else if (view.name === "read"){ layoutPager(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutPager); }
+  if (view.name === "read" && ch.pages){ view.pages = ch.pages.length; view.p = Math.min(view.p || 0, view.pages - 1); showPage(); view.jumpP = null; }
+  else if (view.name === "read"){ layoutPager(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutPager);
+    if (view.jumpP != null){ const fl = document.getElementById("flow"), el = fl && fl.querySelector(`[data-pi="${view.jumpP}"]`);
+      if (el && view.w){ view.p = Math.max(0, Math.min(view.pages - 1, Math.floor(el.offsetLeft / (view.w + GAP)))); showPage(); el.classList.add("hl"); setTimeout(() => el.classList.remove("hl"), 5000); }
+      view.jumpP = null; } }
   if (view.name === "dict") dictAfter();
   document.body.classList.toggle("gm", ["words","wdone","pairs","pdone","order","odone","build","tf","gdone","reinforce","rfdone","profile","login","admin","carnet","import","alumne"].includes(view.name));
 }
@@ -2205,11 +2338,15 @@ function go(v){
   if (v.name === "shelf" && isLocked(v.g)) v = {name:"courses"};
   if (v.name === "read"){
     const pos = (saved.pos || {})[v.id];
-    if (!v.fresh && pos && pos.n === v.n && !isDone(v.id, v.n)){ v.p = pos.p || 0; v.restoreF = pos.f; }
-    else { v.p = 0; v.restoreF = null; }
+    if (!v.fresh && pos && pos.n === v.n && !isDone(v.id, v.n)){ v.p = pos.p || 0; v.restoreF = pos.f; v.seen = (pos.seen || []).map(x => !!x); }
+    else { v.p = 0; v.restoreF = null; v.seen = []; }
+    if (v.jumpP != null && book(v.id) && book(v.id).album) v.p = v.jumpP;
+    v.readT0 = Date.now();
     delete v.fresh;
   }
   view = v; render(); window.scrollTo(0, 0);
+  if (readTick) clearInterval(readTick);
+  if (v.name === "read") readTick = setInterval(() => { if (view.name === "read") showPage(); }, 4000);
 }
 
 /* ---------- quiz logic: a wrong answer sends the question back to the queue ---------- */
@@ -2218,16 +2355,20 @@ function startQuiz(){
   const queue = ch.questions.map((_, i) => i);
   // cada encert omple una ratlla i un error no en treu cap; la pregunta fallada torna d'aquí a unes quantes preguntes (requeue), amb les respostes barrejades d'una altra manera, i queda apuntada per al Reforç.
   // Hi ha com a màxim el doble de preguntes que ratlles (4 → 8, 5 → 10): si no s'omplen totes, cal tornar a llegir el capítol.
-  view = {name:"quiz", id:view.id, n:view.n, quiz:{queue, cur:null, order:[], answered:null, first:0, seen:{}, good:{}, shown:0, max:queue.length * 2, last:{}}};
+  view = {name:"quiz", id:view.id, n:view.n, quiz:{queue, cur:null, order:[], answered:null, first:0, seen:{}, good:{}, shown:0, max:queue.length * 2, last:{}, missN:{}, bonus0:(saved.bonus || 0), blocked:false}};
   nextQuestion();
 }
 function nextQuestion(){
   const z = view.quiz, b = book(view.id), ch = b.chapters.find(c => c.n === view.n);
   if (!z.queue.length){
     if (!isDone(b.id, ch.n)) logDay().c++;
-    saved.done[b.id] = Array.from(new Set([...(saved.done[b.id] || []), ch.n])); clearPos(b.id, ch.n); awardTreasure(b); save();
+    saved.done[b.id] = Array.from(new Set([...(saved.done[b.id] || []), ch.n])); clearPos(b.id, ch.n); awardTreasure(b);
+    const tot = ch.questions.length, sl = z.first >= tot ? "or" : z.first * 2 >= tot ? "plata" : "segell", rk = {segell:1, plata:2, or:3};
+    saved.seals[b.id] = saved.seals[b.id] || {}; if ((rk[sl] || 0) > (rk[saved.seals[b.id][ch.n]] || 0)) saved.seals[b.id][ch.n] = sl;
+    save();
     view.name = "done"; render(); window.scrollTo(0, 0); return;
   }
+  if (z.blocked){ const d = logDay(); d.f = (d.f || 0) + 1; save(); view.name = "qfail"; render(); window.scrollTo(0, 0); return; }
   if (z.queue.length > z.max - z.shown){ const d = logDay(); d.f = (d.f || 0) + 1; save(); view.name = "qfail"; render(); window.scrollTo(0, 0); return; }
   z.cur = z.queue.shift(); z.answered = null; z.shown++;
   const base = ch.questions[z.cur].options.map((_, i) => i), prev = z.last[z.cur];
@@ -2239,8 +2380,8 @@ function answer(i){
   const z = view.quiz, ch = book(view.id).chapters.find(c => c.n === view.n), q = ch.questions[z.cur];
   const ok = !!q.options[i].ok;
   z.answered = {i, ok};
-  if (ok){ z.good[z.cur] = true; if (!z.seen[z.cur]){ z.first++; clearQMiss(book(view.id), ch, z.cur); saved.hit[q.type] = (saved.hit[q.type] || 0) + 1; logQ(q.type, true); gsRec(gradeOf(book(view.id)), true); save(); } }
-  else { requeue(z.queue, z.cur); noteQMiss(book(view.id), ch, z.cur); saved.miss[q.type] = (saved.miss[q.type] || 0) + 1; logQ(q.type, false); gsRec(gradeOf(book(view.id)), false); save(); }
+  if (ok){ z.good[z.cur] = true; if (!z.seen[z.cur]){ z.first++; saved.bonus = (saved.bonus || 0) + 1; clearQMiss(book(view.id), ch, z.cur); saved.hit[q.type] = (saved.hit[q.type] || 0) + 1; logQ(q.type, true); gsRec(gradeOf(book(view.id)), true); save(); } }
+  else { requeue(z.queue, z.cur); z.missN[z.cur] = (z.missN[z.cur] || 0) + 1; if (z.missN[z.cur] >= 2) z.blocked = true; noteQMiss(book(view.id), ch, z.cur); saved.miss[q.type] = (saved.miss[q.type] || 0) + 1; logQ(q.type, false); gsRec(gradeOf(book(view.id)), false); save(); }
   z.seen[z.cur] = true;
   render();
 }
@@ -2254,6 +2395,83 @@ function qfailView(b, ch){
     <p>${t.failP}</p>
     <button type="button" class="cta" data-act="read" data-id="${b.id}" data-n="${ch.n}" data-fresh="1">${t.reread}</button>
     <button type="button" class="plink" data-act="book" data-id="${b.id}">${t.toBook}</button>
+  </section>`;
+}
+
+/* ---------- mapa del viatge ---------- */
+function mapView(){
+  const rows = GRADES.map(([g, n]) => { const bs = BOOKS.filter(b => gradeOf(b) === g); const dn = bs.filter(b => (saved.done[b.id] || []).length >= b.totalChapters).length; return {g, n, tot:bs.length, dn, lk:isLocked(g)}; });
+  return `
+  <div class="page prof">
+    <h2>🗺️ El mapa de la biblioteca</h2>
+    <p class="muted">El teu viatge per la torre, planta a planta. En Punt et fa de guia!</p>
+    <div class="maproute">${rows.map(r => `<button type="button" class="mstop${r.tot && r.dn === r.tot ? " done" : ""}" data-act="shelf" data-g="${r.g}" ${r.lk || !r.tot ? "disabled" : ""}><span class="mdot">${r.lk ? "🔒" : r.tot && r.dn === r.tot ? "★" : r.g}</span><span class="mlab"><b>${r.n}</b><small>${r.tot ? r.dn + " de " + r.tot + " llibres acabats" : "Aviat"}</small></span></button>`).join("")}</div>
+    <button type="button" class="plink" data-act="courses">← Tornar a la torre</button>
+  </div>`;
+}
+
+/* ---------- creació de l'alumnat: «Escriu el teu final» + votació ---------- */
+function wfinalView(b){
+  const c = curP();
+  if (!c || !c.cloud) return `<div class="page prof"><h2>✍️ Escriu el teu final</h2><p>Per enviar el teu final has d'entrar amb el compte de l'escola.</p><button type="button" class="cta" data-act="login">Entra amb el compte de l'escola</button><button type="button" class="plink" data-act="book" data-id="${b.id}">← Tornar al llibre</button></div>`;
+  return `
+  <div class="page prof">
+    <h2>✍️ El teu final de «${esc(b.title)}»</h2>
+    <p class="muted">Imagina un altre final per a la història i escriu-lo aquí. La mestra o el mestre el llegirà i, si l'aprova, els teus companys el podran llegir i votar.</p>
+    <input id="fin-title" class="pname" maxlength="60" placeholder="Títol del teu final">
+    <textarea id="fin-text" class="pname" rows="9" maxlength="3000" placeholder="I aleshores…" style="margin-top:10px"></textarea>
+    <p id="fin-err" class="lerr" role="alert"></p>
+    <button type="button" class="cta" data-act="sendfinal" data-id="${b.id}">📨 Envia el meu final</button>
+    <button type="button" class="plink" data-act="book" data-id="${b.id}">← Tornar al llibre</button>
+  </div>`;
+}
+async function loadFinals(b){
+  view.finalsBusy = true;
+  try {
+    await loadFB(); const u = fbAuth.currentUser; if (!u) throw new Error("nosessio");
+    const aq = await fbDb.collection("finals").where("bookId", "==", b.id).where("status", "==", "aprovat").get();
+    view.apprFinals = aq.docs.map(d => Object.assign({fid:d.id}, d.data())).sort((x, y) => Object.keys(y.votes || {}).length - Object.keys(x.votes || {}).length);
+    const mq = await fbDb.collection("finals").where("uid", "==", u.uid).where("bookId", "==", b.id).get();
+    view.myFinals = mq.docs.map(d => Object.assign({fid:d.id}, d.data())).sort((x, y) => (y.t || 0) - (x.t || 0));
+  } catch(e){ view.apprFinals = []; view.myFinals = []; view.finalsErr = (e && e.code) || (e && e.message) || "error"; }
+  view.finalsBusy = false;
+  if (view.name === "finals" && view.id === b.id) render();
+}
+function finalsView(b){
+  const c = curP();
+  if (!c || !c.cloud) return `<div class="page prof"><h2>📚 Finals de la classe</h2><p>Per llegir els finals dels companys has d'entrar amb el compte de l'escola.</p><button type="button" class="cta" data-act="login">Entra amb el compte de l'escola</button><button type="button" class="plink" data-act="book" data-id="${b.id}">← Tornar al llibre</button></div>`;
+  if (!view.finalsBusy && !view.apprFinals && view.finalsFor !== b.id){ view.finalsFor = b.id; loadFinals(b); }
+  const mine = (view.myFinals || []).map(f => `<div class="ffin"><b>${esc(f.title)}</b> <small class="muted">el teu final · ${f.status === "aprovat" ? "✅ publicat" : f.status === "rebutjat" ? "no publicat" : "⏳ pendent que la mestra el revisi"}</small><details><summary>Llegir</summary><p>${esc(f.text)}</p></details></div>`).join("");
+  const appr = (view.apprFinals || []).map(f => { const nv = Object.keys(f.votes || {}).length; return `<div class="ffin"><b>${esc(f.title)}</b> <small class="muted">de ${esc(String(f.name || "un company").split(" ")[0])}</small><details><summary>Llegir el final</summary><p>${esc(f.text)}</p></details><button type="button" class="tbtn" data-act="vote" data-fid="${f.fid}">⭐ M'agrada (${nv})</button></div>`; }).join("");
+  return `
+  <div class="page prof">
+    <h2>📚 Finals de la classe</h2>
+    <p class="muted">«${esc(b.title)}» — finals escrits pels teus companys i aprovats per la mestra o el mestre.</p>
+    ${view.fmsg ? `<p class="made">${esc(view.fmsg)}</p>` : ""}
+    ${view.finalsErr ? `<p class="lerr">No s'han pogut carregar els finals (${esc(view.finalsErr)}).</p>` : ""}
+    ${mine ? `<h3 class="pq">Els teus finals</h3>${mine}` : ""}
+    <h3 class="pq">Finals dels companys</h3>
+    ${appr || '<p class="muted">Encara no hi ha cap final publicat. Escriu el teu!</p>'}
+    <button type="button" class="cta" data-act="wfinal" data-id="${b.id}">✍️ Escriu el teu final</button>
+    <button type="button" class="plink" data-act="book" data-id="${b.id}">← Tornar al llibre</button>
+  </div>`;
+}
+
+/* ---------- «Posa-hi la veu»: gravació al dispositiu, sense pujar res ---------- */
+let mediaRec = null, voiceChunks = [], voiceUrl = null;
+function veuView(b, ch){
+  const txt = ch.pages ? ch.pages.slice(0, 3).map(p => p.t).join(" ") : (ch.paragraphs || []).slice(0, 2).join(" ");
+  return `
+  <button type="button" class="back arrow" data-act="book" data-id="${b.id}" aria-label="Enrere">${ARR}</button>
+  <section class="page" lang="${b.lang}">
+    <h2>🎙️ Posa-hi la veu</h2>
+    <p class="muted">Llegeix aquest tros en veu alta i grava't. Fes-ho com un conte: a poc a poc i amb sentiment!</p>
+    <div class="text"><p>${esc(txt)}</p></div>
+    <p id="recmsg" class="lmsg" role="status">${view.recording ? "🔴 Gravant… llegeix ara!" : voiceUrl ? "✅ Ja tens la teva gravació. Escolta't!" : ""}</p>
+    ${view.recording ? `<button type="button" class="cta" data-act="recstop">⏹️ Atura la gravació</button>` : `<button type="button" class="cta" data-act="recstart">🎙️ Comença a gravar</button>`}
+    ${!view.recording && voiceUrl ? `<button type="button" class="cta" data-act="recplay">▶️ Escolta la meva veu</button>` : ""}
+    <p class="muted small">🔒 L'àudio queda en aquest dispositiu: no es puja enlloc. Ja has gravat ${saved.voices || 0} narracions.</p>
+    <button type="button" class="plink" data-act="book" data-id="${b.id}">← Tornar al llibre</button>
   </section>`;
 }
 
@@ -2278,7 +2496,7 @@ document.addEventListener("click", e => {
     return;
   }
   const a = el.dataset.act;
-  if (["imp", "imprev", "impgo", "cards", "csv", "ncls", "alu", "addst", "adet", "fname", "fpwr", "fpwe", "fnotes", "fdel"].includes(a) && !(adminUnlocked && isAdm())) return;
+  if (["imp", "imprev", "impgo", "cards", "csv", "ncls", "alu", "addst", "adet", "fname", "fpwr", "fpwe", "fnotes", "fdel", "fapprove", "freject"].includes(a) && !(adminUnlocked && isAdm())) return;
   if (a === "home"){ const cur = view.id && book(view.id); go(cur ? {name:"shelf", g:gradeOf(cur)} : {name:"home"}); }
   else if (a === "cover") go({name:"home"});
   else if (a === "courses") enter();
@@ -2351,6 +2569,48 @@ document.addEventListener("click", e => {
   else if (a === "wnext") wNext();
   else if (a === "rfanswer") rfAnswer(+el.dataset.i);
   else if (a === "rfnext") rfNext();
+  else if (a === "topar"){ const b = book(view.id), ch = b.chapters.find(c => c.n === view.n), q = ch.questions[view.quiz.cur]; go({name:"read", id:b.id, n:ch.n, fresh:q.p == null, jumpP:q.p}); }
+  else if (a === "saveword"){ const b = book(view.id), ch = b.chapters.find(c => c.n === view.n), v = ch.vocab[+el.dataset.i]; saved.mywords = saved.mywords || {}; saved.mywords[b.lang + "|" + v.w.toLowerCase()] = {w:v.w, def:v.def, lang:b.lang, t:Date.now()}; save(); const tip = document.getElementById("tip"); if (tip) tip.innerHTML = `<b>${esc(v.w)}</b>${esc(v.def)}<br><span class="small">⭐ Desada a les teves paraules màgiques</span>`; }
+  else if (a === "dictmw"){ view.mw = !view.mw; render(); }
+  else if (a === "map") go({name:"map"});
+  else if (a === "wfinal") go({name:"wfinal", id:el.dataset.id});
+  else if (a === "finals"){ view.finalsFor = null; view.apprFinals = null; view.myFinals = null; view.fmsg = null; view.finalsErr = null; go({name:"finals", id:el.dataset.id}); }
+  else if (a === "sendfinal"){
+    const b = book(el.dataset.id), title = (document.getElementById("fin-title").value || "").trim(), text = (document.getElementById("fin-text").value || "").trim(), er = document.getElementById("fin-err");
+    if (title.length < 3){ er.textContent = "Posa un títol al teu final."; return; }
+    if (text.length < 40){ er.textContent = "El teu final és massa curt: explica una mica més la història (40 lletres com a mínim)."; return; }
+    el.disabled = true; el.textContent = "Enviant…";
+    (async () => { try { await loadFB(); const u = fbAuth.currentUser; if (!u) throw new Error("Entra amb el compte de l'escola.");
+      const c = curP();
+      await fbDb.collection("finals").add({uid:u.uid, email:c.email || u.email, name:c.name || "", classId:c.classId || null, teacher:c.teacher || null, bookId:b.id, bookTitle:b.title, title, text, status:"pendent", votes:{}, t:Date.now()});
+      view.finalsFor = null; view.apprFinals = null; view.myFinals = null; view.finalsErr = null; view.fmsg = "✅ Final enviat! Quan la mestra o el mestre l'aprovi, els teus companys el podran llegir.";
+      go({name:"finals", id:b.id});
+    } catch(e2){ er.textContent = "No s'ha pogut enviar: " + ((e2 && e2.code) || (e2 && e2.message) || e2); el.disabled = false; el.textContent = "📨 Envia el meu final"; } })();
+  }
+  else if (a === "vote"){
+    const fid = el.dataset.fid; el.disabled = true;
+    (async () => { try { await loadFB(); const u = fbAuth.currentUser; if (!u) throw new Error("nosessio");
+      await fbDb.collection("finals").doc(fid).update({["votes." + u.uid]:true});
+      const f = (view.apprFinals || []).find(x => x.fid === fid); if (f){ f.votes = f.votes || {}; f.votes[u.uid] = true; }
+    } catch(e2){} render(); })();
+  }
+  else if (a === "fapprove" || a === "freject"){
+    const fid = el.dataset.fid; el.disabled = true;
+    fbDb.collection("finals").doc(fid).update({status:a === "fapprove" ? "aprovat" : "rebutjat"}).then(() => { view.pendFinals = (view.pendFinals || []).filter(f => f.fid !== fid); render(); }).catch(e2 => { alert("No s'ha pogut desar: " + ((e2 && e2.code) || e2.message)); el.disabled = false; });
+  }
+  else if (a === "veu") go({name:"veu", id:el.dataset.id, n:+el.dataset.n});
+  else if (a === "recstart"){
+    if (!navigator.mediaDevices || !window.MediaRecorder){ alert("Aquest dispositiu no pot gravar àudio."); return; }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(stream => {
+      voiceChunks = []; voiceUrl = null;
+      mediaRec = new MediaRecorder(stream);
+      mediaRec.ondataavailable = e => { if (e.data && e.data.size) voiceChunks.push(e.data); };
+      mediaRec.onstop = () => { stream.getTracks().forEach(t => t.stop()); voiceUrl = URL.createObjectURL(new Blob(voiceChunks, {type:mediaRec.mimeType || "audio/webm"})); saved.voices = (saved.voices || 0) + 1; save(); view.recording = false; render(); };
+      mediaRec.start(); view.recording = true; render();
+    }).catch(() => alert("No s'ha pogut fer servir el micròfon. Comprova els permisos del navegador."));
+  }
+  else if (a === "recstop"){ if (mediaRec && mediaRec.state !== "inactive") mediaRec.stop(); }
+  else if (a === "recplay"){ if (voiceUrl) new Audio(voiceUrl).play().catch(() => {}); }
   else if (a === "answer") answer(+el.dataset.i);
   else if (a === "next") nextQuestion();
   else if (a === "word") showTip(+el.dataset.i, el);

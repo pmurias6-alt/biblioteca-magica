@@ -1,6 +1,6 @@
 /* New 6th grade book · English · «The Garden on the Roof» · 8 chapters */
 window.NEW6 = (window.NEW6 || []).concat([{
-  id: "en6-roof", lang: "en", subject: "English", course: "6º", cover: "#5a8f3d", motif: "lock",
+  id: "en6-roof", lang: "en", subject: "English", course: "6th", cover: "#5a8f3d", motif: "lock",
   title: "The Garden on the Roof",
   blurb: "Maya and her neighbours turn a forgotten rooftop into a secret garden. But the building's owner has other plans.",
   totalChapters: 8,

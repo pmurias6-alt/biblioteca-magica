@@ -1,6 +1,6 @@
 /* New 6th grade book · English · «The Girl Who Mapped the Wind» · 8 chapters */
 window.NEW6 = (window.NEW6 || []).concat([{
-  id: "en6-wind", lang: "en", subject: "English", course: "6º", cover: "#3a7ca5", motif: "lock",
+  id: "en6-wind", lang: "en", subject: "English", course: "6th", cover: "#3a7ca5", motif: "lock",
   title: "The Girl Who Mapped the Wind",
   blurb: "Leila lives in a seaside town where the winds are strange and unpredictable. She decides to map them, and ends up saving the annual kite festival.",
   totalChapters: 8,

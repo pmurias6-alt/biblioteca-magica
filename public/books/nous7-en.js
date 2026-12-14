@@ -71,7 +71,11 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {type: "literal", p: 4, q: "What does Aunt Marta say about the next night?", options: [
         {t: "There will be a real storm, and the light must not fail", ok: true, why: "She sees the black clouds and says the storm is coming and the light must not fail."},
         {t: "The gulls will leave the island", why: "She does not say that; she talks about the storm."},
-        {t: "A big ship will visit the harbour", why: "No ship is mentioned; the danger is the storm."}]}
+        {t: "A big ship will visit the harbour", why: "No ship is mentioned; the danger is the storm."}]},
+      {type: "vocab", p: 0, q: "What does «shiny» mean, in «something small and shiny fell from the sky»?", options: [
+        {t: "Bright, reflecting the light", ok: true, why: "That is the definition in the chapter vocabulary: shiny things shine like a mirror or a new coin."},
+        {t: "Very heavy and made of stone", why: "The key is heavy, but «shiny» talks about light, not about weight."},
+        {t: "Old and covered in dust", why: "It is the opposite: something shiny looks bright and clean."}]}
     ]
   },
   {
@@ -104,7 +108,11 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {type: "literal", p: 5, q: "What does the grandfather's writing say?", options: [
         {t: "«For the worst night of all: look where the gulls sleep»", ok: true, why: "That is the message on the last page of the logbook, in the grandfather's big, round writing."},
         {t: "«The lamp is under the stairs»", why: "The message does not say that; it talks about the gulls."},
-        {t: "«Never open this cupboard»", why: "Quite the opposite: the message helps them find the lamp."}]}
+        {t: "«Never open this cupboard»", why: "Quite the opposite: the message helps them find the lamp."}]},
+      {type: "vocab", p: 2, q: "What is «darkness», in «Darkness. Total darkness»?", options: [
+        {t: "The absence of light, when everything is black", ok: true, why: "That is the definition in the chapter vocabulary: when the lamp dies, there is no light at all."},
+        {t: "A very strong light at the top of a tower", why: "That is the lamp when it works; darkness is exactly the opposite."},
+        {t: "The noise of the wind in a storm", why: "The storm makes noise, but «darkness» is about not seeing, not about sound."}]}
     ]
   },
   {
@@ -171,7 +179,11 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {type: "literal", p: 0, q: "Who comes to shake Sam's hand after the storm?", options: [
         {t: "The captain, very seriously, like a sailor to a sailor", ok: true, why: "The captain comes to the lighthouse to shake Sam's hand after the night of the storm."},
         {t: "The teacher of the village school", why: "No teacher appears in this chapter."},
-        {t: "Sam's grandfather", why: "The grandfather is only present through his old writing."}]}
+        {t: "Sam's grandfather", why: "The grandfather is only present through his old writing."}]},
+      {type: "vocab", p: 5, q: "What is a «secret», in «an island with a thousand gulls and one secret»?", options: [
+        {t: "Something that only a few people know", ok: true, why: "That is the definition in the chapter vocabulary: only the keepers and the gulls know where the spare lamp sleeps."},
+        {t: "Something everybody in the village talks about", why: "If everybody knows it, it is not a secret any more."},
+        {t: "A book where the keeper writes every day", why: "That is the logbook, not a secret."}]}
     ]
   }
   ]

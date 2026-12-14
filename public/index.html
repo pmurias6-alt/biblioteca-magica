@@ -551,6 +551,51 @@ body.gm .score{color:#7a2e12;font-family:var(--display,serif)}
 .nextbook p{margin:0 0 4px}
 .nextbook .cta{margin-top:10px}
 
+/* ---- acabado: «Continua» evident des de l'entrada ---- */
+.resumeBanner{display:flex;gap:14px;align-items:center;text-align:left;width:100%;margin:14px 0 4px;padding:14px 16px;border-radius:var(--radius);
+  background:linear-gradient(150deg,rgba(255,214,90,.28),rgba(255,214,90,.08));border:2.5px solid #c9993f;box-shadow:0 8px 22px rgba(0,0,0,.35);color:var(--ink);cursor:pointer;font-family:var(--body)}
+.resumeBanner .rbcover{flex:none;width:58px;height:74px;border-radius:8px;overflow:hidden;background:var(--surface);box-shadow:0 4px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.resumeBanner .rbcover img,.resumeBanner .rbcover svg{width:100%;height:100%;object-fit:cover;display:block}
+.resumeBanner .rbtxt{flex:1;min-width:0}
+.resumeBanner .rbkick{display:block;font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.resumeBanner .rbtitle{display:block;font-family:var(--display);font-size:1.28rem;line-height:1.15;margin:2px 0}
+.resumeBanner .rbwhere{display:block;font-size:.92rem;color:var(--muted)}
+.resumeBanner .rbgo{flex:none;font-family:var(--display);font-size:1.05rem;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:10px 16px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.resumeBanner:active .rbgo{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rbPulse{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 0 rgba(242,193,78,.45)}50%{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 9px rgba(242,193,78,0)}}
+  .resumeBanner{animation:rbPulse 2.6s ease-in-out infinite}
+}
+/* ---- acabado: lector amb més presència ---- */
+.reader h2{border-bottom:3px solid var(--accent);padding-bottom:.28em}
+.reader .chimg{border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+/* ---- acabado: celebració de final de llibre i targeta de següent llibre ---- */
+.done{position:relative;overflow:hidden}
+.done .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.done .confetti i{position:absolute;top:-14px;width:9px;height:15px;border-radius:2px;background:var(--accent);opacity:0}
+.done .confetti i:nth-child(3n){background:#ff7a5c}.done .confetti i:nth-child(4n){background:#62ccff}.done .confetti i:nth-child(5n){background:#86e07a}
+.donebook{font-family:var(--display);font-size:1.3rem;line-height:1.2;margin:6px 0 2px}
+.treasureBig{display:inline-block;margin:10px 0 2px;padding:10px 20px;border-radius:999px;font-family:var(--display);font-size:1.2rem;
+  background:linear-gradient(160deg,rgba(255,214,90,.4),rgba(255,214,90,.14));border:2.5px solid #c9993f;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.nextbook{display:flex;gap:14px;align-items:center;text-align:left;padding:16px}
+.nextbook .nbcover{flex:none;width:74px;height:96px;border-radius:9px;overflow:hidden;background:var(--surface);box-shadow:0 6px 14px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+.nextbook .nbcover img,.nextbook .nbcover svg{width:100%;height:100%;object-fit:cover;display:block}
+.nextbook .nbtxt{flex:1;min-width:0}
+.nextbook .nbkick{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--page-muted)}
+.nextbook .nbtitle{font-family:var(--display);font-size:1.3rem;line-height:1.15;margin:2px 0 4px}
+.nextbook .nbblurb{font-size:.92rem;color:var(--page-muted)}
+.nextbook .cta{margin-top:10px}
+.nextbook.solo{display:block;text-align:center}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes confFall{0%{opacity:0;transform:translateY(0) rotate(0deg)}12%{opacity:1}100%{opacity:0;transform:translateY(430px) rotate(560deg)}}
+  .done .confetti i{animation:confFall 2.8s ease-in both}
+  @keyframes doneIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .done>*{animation:doneIn .5s cubic-bezier(.2,.8,.3,1) both}
+  .done>*:nth-child(2){animation-delay:.06s}.done>*:nth-child(3){animation-delay:.12s}.done>*:nth-child(4){animation-delay:.18s}
+  @keyframes treasurePop{0%{transform:scale(.6)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+  .treasureBig{animation:treasurePop .7s cubic-bezier(.2,1.4,.4,1) .25s both}
+}
+
 /* ===== Fase B (producte): moviment, profunditat i poliment visual ===== */
 /* dust of golden sparkles drifting over full-screen scenes (map, pickers) */
 .dscene::after,.langscr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
@@ -1365,12 +1410,36 @@ function applyStyle(){
 /* ---------- views ---------- */
 const GRADES = [[1,"1r"],[2,"2n"],[3,"3r"],[4,"4t"],[5,"5è"],[6,"6è"]];
 const gradeOf = b => b.grade || 6;
+/* The most recent half-read book, if any: the one the «Continua» banner
+   on the entry screens points at. Only a saved reading position counts,
+   and only while its chapter is still unfinished and unlocked. */
+function resumeEntry(){
+  const pos = saved.pos || {};
+  let best = null;
+  Object.keys(pos).forEach(id => {
+    const b = book(id), p = pos[id];
+    if (!b || !p || bookFinished(b) || isDone(id, p.n)) return;
+    const ch = b.chapters.find(c => c.n === p.n && (c.n === 1 || isDone(id, c.n - 1)));
+    if (ch && (!best || (p.t || 0) > (best.p.t || 0))) best = {b, p, ch};
+  });
+  return best;
+}
+function resumeBannerHTML(){
+  const r = resumeEntry(); if (!r) return "";
+  const t = UI[r.b.lang];
+  return `<button type="button" class="resumeBanner" data-act="read" data-id="${r.b.id}" data-n="${r.ch.n}">
+    <span class="rbcover">${art(r.b)}</span>
+    <span class="rbtxt"><span class="rbkick">▶ ${t.resume}</span><span class="rbtitle">${esc(r.b.title)}</span><span class="rbwhere">${t.chapter} ${r.ch.n}${r.p.p ? ` · ${t.pageOf} ${r.p.p + 1}` : ""}</span></span>
+    <span class="rbgo">${t.resume} →</span>
+  </button>`;
+}
 function home(){
   return `
   <h1 class="vh">Biblioteca màgica</h1>
   <div id="swipe" class="fill" style="--r:${9/16}" data-act="courses">
     <div class="scene photo"><img src="img/hero.jpg" alt="Biblioteca màgica. En Punt, l'aprenent de bibliotecari, diu: Hola! Soc en Punt. Tria un llibre i comença l'aventura!"></div>
-  </div>`;
+  </div>
+  ${resumeBannerHTML()}`;
 }
 function loginView(){
   return `
@@ -1444,7 +1513,8 @@ function coursesView(){
     ${chipHTML()}${curP() ? `<button type="button" class="pchip pc2" data-act="carnet" aria-label="El meu carnet"><span>📒 El meu carnet</span></button>` : ""}<button type="button" class="sidebtn l" data-act="dictH" aria-label="Diccionari"><span>📖</span><small>Diccionari</small></button>
     <button type="button" class="sidebtn r" data-act="gamesH" aria-label="Jocs"><span>🧩</span><small>Jocs</small></button>
     <button type="button" class="sidebtn m" data-act="map" aria-label="Mapa de la biblioteca"><span>🗺️</span><small>Mapa</small></button>
-  </div>`;
+  </div>
+  ${resumeBannerHTML()}`;
 }
 const ROOMS = {1:"img/room-1.jpg", 2:"img/room-2.jpg", 6:"img/room-6.jpg"};
 const THREADS = ["#ff7a5c","#ffd447","#86e07a","#62ccff","#ff9fe0","#ffab45"];
@@ -1709,17 +1779,20 @@ function doneView(b, ch){
   const t = UI[b.lang], z = view.quiz, end = ch.n >= b.totalChapters;
   const nb = end ? nextBookFor(b) : null;
   const sl = (saved.seals[b.id] || {})[ch.n], bx = (saved.bonus || 0) - (z.bonus0 || 0);
+  const confetti = end ? `<span class="confetti" aria-hidden="true">${Array.from({length: 14}, (_, i) => `<i style="left:${4 + i * 7}%;animation-delay:${(i % 7) * .18}s"></i>`).join("")}</span>` : "";
   return `
   <section class="page done" lang="${b.lang}">
+    ${confetti}
     ${saved.style === "d" ? '<img class="punt" src="img/punt.png" alt="">' : GUIDE}
     <h2>${t.doneT}</h2>
+    ${end ? `<p class="donebook">📖 ${esc(b.title)}</p>` : ""}
     <p class="score">${z.first} / ${ch.questions.length}</p>
     <p>${t.first}</p>
     ${sl ? `<p class="sealwin">${sl === "or" ? "🏅 " + t.sealOr : sl === "plata" ? "🥈 " + t.sealPlata : "📜 " + t.seal}</p>` : ""}
     ${bx > 0 ? `<p>💎 +${bx} ${t.bonusG}</p>` : ""}
     <p>${end ? t.doneEnd : `${t.doneNext} ${ch.n + 1}.`}</p>
-    ${end ? `<p class="gems">💎 ${t.treasureGot.replace("#", (saved.treasure || {})[b.id] || TREASURE_GEMS)}</p><p>${t.gemsTotal.replace("#", gemsTotal())}</p>` : ""}
-    ${end ? (nb ? `<div class="nextbook"><p><b>${t.nextBook}</b></p><p>${t.nextBookP}</p><p><b>${esc(nb.title)}</b></p><button type="button" class="cta" data-act="book" data-id="${nb.id}">${t.readNext}</button></div>` : `<div class="nextbook"><p>${t.noNext}</p></div>`) : ""}
+    ${end ? `<p class="treasureBig">🧰 💎 ${t.treasureGot.replace("#", (saved.treasure || {})[b.id] || TREASURE_GEMS)}</p><p>${t.gemsTotal.replace("#", gemsTotal())}</p>` : ""}
+    ${end ? (nb ? `<div class="nextbook"><span class="nbcover">${art(nb)}</span><span class="nbtxt"><span class="nbkick">✨ ${t.nextBook}</span><span class="nbtitle" style="display:block">${esc(nb.title)}</span><span class="nbblurb" style="display:block">${esc(nb.blurb || t.nextBookP)}</span><button type="button" class="cta" data-act="book" data-id="${nb.id}">${t.readNext}</button></span></div>` : `<div class="nextbook solo"><p>${t.noNext}</p></div>`) : ""}
     ${end ? `<button type="button" class="cta" data-act="wfinal" data-id="${b.id}">✍️ Escriu el teu final</button><button type="button" class="cta" data-act="finals" data-id="${b.id}">📚 Finals de la classe</button>` : ""}
     <button type="button" class="cta" data-act="book" data-id="${b.id}">${t.toBook}</button>
   </section>`;

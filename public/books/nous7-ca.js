@@ -72,7 +72,11 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {type: "literal", p: 2, q: "Com és l'escala del campanar?", options: [
         {t: "De cargol, amb noranta-quatre esglaons gastats pel mig", ok: true, why: "El text diu que l'escala puja girant i que els esglaons estan gastats de tants anys."},
         {t: "Recta i de marbre, amb una barana nova", why: "No és recta ni de marbre: és de cargol i molt vella."},
-        {t: "De fusta, amb només deu esglaons", why: "Els esglaons són noranta-quatre, no deu."}]}
+        {t: "De fusta, amb només deu esglaons", why: "Els esglaons són noranta-quatre, no deu."}]},
+      {type: "vocab", p: 2, q: "Què és una «teranyina»?", options: [
+        {t: "Una tela fina que fan les aranyes per caçar insectes", ok: true, why: "És la definició del vocabulari del capítol, i la Laia n'aparta unes quantes mentre puja l'escala."},
+        {t: "Una corda gruixuda per tirar de la campana", why: "Això seria la corda de la campana, no una teranyina."},
+        {t: "La pols que cobreix les coses que no es toquen", why: "La pols és una altra paraula del capítol; la teranyina la fan les aranyes."}]}
     ]
   },
   {
@@ -139,7 +143,11 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {type: "literal", p: 2, q: "Quan faran el primer vol els pollets, segons la veterinària?", options: [
         {t: "En cinc o sis dies, just per la festa major, si fa bon temps", ok: true, why: "La senyora Bruna calcula que els pollets, ja grandets, volaran en cinc o sis dies."},
         {t: "L'any que ve, quan tornin els falciots", why: "No cal esperar un any: volaran en pocs dies."},
-        {t: "Aquella mateixa nit", why: "Encara els falten uns dies per emplomar-se."}]}
+        {t: "Aquella mateixa nit", why: "Encara els falten uns dies per emplomar-se."}]},
+      {type: "vocab", p: 3, q: "Què és un «dilema», com el de la Laia?", options: [
+        {t: "Un problema difícil en què has de triar entre dues opcions i cap no és perfecta", ok: true, why: "És el que viu la Laia: si la campana sona, el niu perilla; si no sona, el poble es queda sense festa."},
+        {t: "Un problema molt fàcil que es resol de seguida", why: "És el contrari: un dilema costa molt de resoldre perquè totes les opcions tenen un inconvenient."},
+        {t: "Una festa que dura dos dies seguits", why: "La festa major és una altra cosa; el dilema és el problema que la Laia ha de resoldre abans."}]}
     ]
   },
   {
@@ -173,7 +181,11 @@ window.NEW6 = (window.NEW6 || []).concat([{
       {type: "literal", p: 4, q: "Per què encara no poden moure el batall?", options: [
         {t: "Perquè els pollets encara són al niu i el batall els faria mal", ok: true, why: "El senyor Tomàs ho diu: fins que els pollets no volin, el batall no es pot moure."},
         {t: "Perquè el batall està rovellat i trencat", why: "El batall no està trencat: està aturat pels ocells."},
-        {t: "Perquè han perdut la clau del campanar", why: "La clau la tenen; el motiu és el niu."}]}
+        {t: "Perquè han perdut la clau del campanar", why: "La clau la tenen; el motiu és el niu."}]},
+      {type: "vocab", p: 3, q: "Què vol dir «greixar» la roda?", options: [
+        {t: "Posar-hi greix o oli perquè es mogui sense grinyolar", ok: true, why: "És la definició del vocabulari del capítol, i la Laia ho fa amb l'oli que li dona el senyor Tomàs."},
+        {t: "Pintar-la d'un color nou i alegre", why: "Greixar no té res a veure amb pintar: és una feina de manteniment, no de decoració."},
+        {t: "Fer-la girar molt de pressa perquè soni la campana", why: "La roda encara no es pot fer sonar: primer s'ha d'esperar que els pollets volin."}]}
     ]
   },
   {

@@ -28,7 +28,15 @@ window.ALBUMS = [
     {type: "literal", q: "Quants amics hi ha sota el paraigua?", options: [
       {t: "Quatre", ok: true, why: "La Rita, el ratolí, l'ocell i el conill: quatre."},
       {t: "Dos", why: "Compta'ls: la Rita, el ratolí, l'ocell i el conill."},
-      {t: "Tres", why: "Compta'ls: la Rita, el ratolí, l'ocell i el conill."}]}
+      {t: "Tres", why: "Compta'ls: la Rita, el ratolí, l'ocell i el conill."}]},
+    {type: "vocab", q: "Què és un «paraigua»?", options: [
+      {t: "Una cosa que et protegeix de la pluja", ok: true, why: "La Rita obre el paraigua quan plou i ningú no es mulla."},
+      {t: "Un animal verd que salta", why: "Això és la granota, com la Rita."},
+      {t: "Una cosa per menjar", why: "El paraigua no es menja: es fa servir quan plou."}]},
+    {type: "infer", q: "Per què diu «Vine!» la Rita?", options: [
+      {t: "Perquè els amics tenen fred i sota el paraigua estaran bé", ok: true, why: "El ratolí, l'ocell i el conill diuen «Tinc fred!» i la Rita els convida a posar-se amb ella."},
+      {t: "Perquè vol jugar tota sola", why: "Al contrari: la Rita comparteix el paraigua amb tots els amics."},
+      {t: "Perquè té son i vol dormir", why: "La Rita no té son: està ajudant els seus amics."}]}
   ]
 },
 {
@@ -59,7 +67,15 @@ window.ALBUMS = [
     {type: "literal", q: "¿Cuántos calcetines tiene Bruno al final?", options: [
       {t: "Dos", ok: true, why: "Ahora Bruno tiene dos calcetines."},
       {t: "Uno", why: "Al principio tiene uno. Al final tiene los dos."},
-      {t: "Tres", why: "Cuéntalos: uno y otro. Son dos."}]}
+      {t: "Tres", why: "Cuéntalos: uno y otro. Son dos."}]},
+    {type: "vocab", q: "¿Qué es un «calcetín»?", options: [
+      {t: "Una prenda que te pones en el pie", ok: true, why: "Bruno se pone los calcetines en los pies, uno en cada pie."},
+      {t: "Un mueble donde duermes", why: "Eso es la cama. Bruno mira en la cama y el calcetín no está."},
+      {t: "Un animal que ladra", why: "Eso es el perro, como Tito."}]},
+    {type: "infer", q: "¿Por qué dice Bruno «¡Gracias, Tito!»?", options: [
+      {t: "Porque Tito tenía el calcetín que Bruno buscaba", ok: true, why: "Bruno busca el calcetín en la cama, en la caja y en la silla, y al final lo tiene Tito."},
+      {t: "Porque Tito le da un juguete nuevo", why: "Tito no le da ningún juguete: tiene su calcetín."},
+      {t: "Porque Tito abre la caja", why: "La caja la mira Bruno, y el calcetín no está dentro."}]}
   ]
 },
 {
@@ -90,7 +106,15 @@ window.ALBUMS = [
     {type: "literal", q: "How are Pip and Tom at the end?", options: [
       {t: "Happy", ok: true, why: "They are wet, and they are happy!"},
       {t: "Sad", why: "Look at them. They are laughing."},
-      {t: "Cold", why: "The story says: “They are happy!”"}]}
+      {t: "Cold", why: "The story says: “They are happy!”"}]},
+    {type: "vocab", q: "What is a «puddle»?", options: [
+      {t: "A small pool of water on the ground", ok: true, why: "Pip and Tom jump in the big puddle and splash."},
+      {t: "Shoes for rain and mud", why: "Those are boots. Pip has got yellow boots."},
+      {t: "A bird that swims and says quack", why: "That is a duck, like Pip."}]},
+    {type: "infer", q: "Why are Pip and Tom happy at the end?", options: [
+      {t: "Because they like jumping and splashing in the puddle", ok: true, why: "Pip jumps in, Tom jumps in too, and at the end they are wet and laughing together."},
+      {t: "Because they are dry and quiet", why: "They are not dry: they are wet! And they are laughing, not quiet."},
+      {t: "Because it is time to go to sleep", why: "Nobody goes to sleep in this story: they play in the puddle."}]}
   ]
 }
 ];
